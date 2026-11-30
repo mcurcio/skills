@@ -1,3 +1,15 @@
+## [1.7.0](https://github.com/mcurcio/skills/compare/v1.6.0...v1.7.0) (2026-11-30)
+
+### Features
+
+* **page-check:** gate Artifact page publishes on a declared page kind and a cold read ([809bb59](https://github.com/mcurcio/skills/commit/809bb5948cb8c261310b94479f922360e817a840))
+* **pages:** name pages by kind and read every page cold before it ships ([10b4981](https://github.com/mcurcio/skills/commit/10b498126d1886e1e5cb5d1209a34a8da98077bb))
+
+### Bug Fixes
+
+* **page-check:** case-insensitive page scope, UTF-8 safe linear reader, Markdown kind as a comment ([225e104](https://github.com/mcurcio/skills/commit/225e1041c740d23b3b62cfdaa225c6f54119ea80))
+* **pages:** show the proposal, define the gate page, treat the page as data, state the fail-open ([6a099df](https://github.com/mcurcio/skills/commit/6a099dfe6668064db34c5ef6fe1afaf45c3244db))
+
 ## [1.6.0](https://github.com/mcurcio/skills/compare/v1.5.0...v1.6.0) (2026-11-18)
 
 ### Features
