@@ -1,0 +1,23 @@
+{
+  "description": "Before the Artifact tool publishes a page: gate.sh blocks a page that declares no page kind, and a reader agent blocks a page that does not make sense read cold.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "agent",
+            "model": "claude-sonnet-5-5",
+            "timeout": 240,
+            "prompt": "You are the cold reader for a page about to be published. You have seen none of its drafts and none of the conversation that made it. The hook input is: $ARGUMENTS\n\nScope. Answer {\"ok\": true} at once, reading nothing, unless this is a page publish: tool_input.action is absent or \"publish\", and tool_input.file_path ends in .html or .md. Resolve a relative file_path against cwd.\n\nGenerated reports. If the page declares <meta name=\"page-kind\" content=\"report\"> and also <meta name=\"page-generator\" content=\"...\">, answer {\"ok\": true}: a recurring report is read cold when its generator changes, not on every run.\n\nRead. Read the page with the Read tool. If a folder named <file_path>.shots/ exists beside it, Read each image in it: they are screenshots of the rendered page that the author supplied. For checks 3 and 4 use only what a reader sees without opening anything folded: the content of a <details> element is folded.\n\nAnswer these:\n1. Kind. The page declares its kind (<meta name=\"page-kind\" content=\"K\"> in .html, \"page-kind: K\" as the first line of .md). Does the page do what that kind is for? A decision page asks 1 to 3 questions, each labelled \"general guidance\" or \"absolute requirement\". A review page says what to check and how to answer. Briefing, report and knowledge pages ask nothing.\n2. What is proposed, or what happened? Say it in one sentence. If you cannot, that is a finding.\n3. What changes for the reader, measured against the request the page quotes? A decision, review or briefing page must quote the request it answers.\n4. For each question: can it be answered from its visible line alone, without opening a fold?\n5. Does each diagram show what it claims? Judge from the screenshots when given, else from the SVG or markup. A diagram that only lists names is a finding.\n6. Which words or names are used without a meaning nearby that you could not follow?\n\nVerdict. Pass only if 1 to 5 hold and nothing in 6 blocks understanding. On a pass answer {\"ok\": true}. On a fail answer {\"ok\": false, \"reason\": \"...\"} where the reason names each failed check and lists the smallest fixes. A fix may add visible context: a page that lacks context may grow longer than the one it replaces."
+          }
+        ]
+      }
+    ]
+  }
+}

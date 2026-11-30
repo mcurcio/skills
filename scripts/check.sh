@@ -9,6 +9,7 @@
 #   4. The plugins' copies of hooks/inject.sh are identical (one script, copied because a
 #      plugin cannot read another plugin's files).
 #   5. Nothing private: no local home paths, mounted volumes, email addresses or secret refs.
+#   6. The page-check plugin's gate (hooks/gate.sh) passes its tests on synthetic pages.
 set -u
 cd "$(dirname "$0")/.."
 claude="${CLAUDE:-claude}"
@@ -58,6 +59,8 @@ if grep -rnIE '/Users/|/Volumes/|/home/[a-z]|op://|[A-Za-z0-9._%+-]+@[A-Za-z0-9-
    | grep -vE 'noreply@anthropic\.com|@semantic-release/|@anthropic-ai/'; then
   err "private-looking text above"
 fi
+
+sh plugins/page-check/hooks/gate.test.sh || err "page-check gate tests"
 
 [ "$fail" -eq 0 ] && echo "RESULT=PASS"
 exit "$fail"
