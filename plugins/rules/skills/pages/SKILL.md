@@ -52,7 +52,7 @@ informs); Diátaxis (tutorial, how-to, reference, explanation) for knowledge pag
 
 ## 1. The first screen carries the point
 
-- The first line names the page's kind, what the owner is asked and in what role (choosing,
+- The first visible line names the page's kind, what the owner is asked and in what role (choosing,
   approving, reading only), or what happened.
 - A review or briefing page shows the thing itself, not only a summary of it: the before and
   after in the owner's terms, or a diagram or table of each part, on the visible page. The
