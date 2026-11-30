@@ -1,13 +1,13 @@
 ---
 name: owner-conversation
-description: How to talk with the owner and why. Reasons and craft behind the owner's-language rules in the `rules:global` rules and the owner-gate and reporting rules in the `workflow:orchestrator` policy - plain words, defined nouns, no new machinery or names, quoting the owner's requirements, asking instead of assuming, question volume, restating answers, Artifact pages while the owner refines and the notes doc, files the owner can open, user-impact reports. Use when writing a question, requirement, gate page or report for the owner, interrogating requirements, or deciding whether something needs the owner's answer.
+description: How to talk with the owner and why. Reasons and craft behind the owner's-language rules in the `rules:global` rules and the owner-gate and reporting rules in the `workflow:orchestrator` policy - plain words, defined nouns, no new machinery or names, quoting the owner's requirements, asking instead of assuming, question volume, restating answers, decision pages while the owner refines and the notes doc, files the owner can open, user-impact reports. Use when writing a question, requirement, decision page or report for the owner, interrogating requirements, or deciding whether something needs the owner's answer.
 ---
 
 # Talking with the owner
 
 The rules are in `rules:global` §The owner's language, and for the main session the
 `workflow:orchestrator` policy §Owner gates and §Reporting. How any page for the owner is presented is
-`rules:pages`; the gate document's shape is the `workflow:design-doc` skill; the review report's shape is `workflow:antipattern-review` §4. This file gives the
+`rules:pages` (which kind of page, and which go in chat, is its §0); the gate's decision page is the `workflow:design-doc` skill; the review report's shape is `workflow:antipattern-review` §4. This file gives the
 reasons and the craft.
 
 ## Who the owner is in the conversation
@@ -79,9 +79,10 @@ highly technical questions"), detail only after the owner agrees the shape.
 
 ## While the owner refines in chat
 
-The owner discusses a design on a page that takes answers: "i prefer to have discussions via artifacts
-rather than markdown documents because it is easier for you and i to collaborate" (photo-wall,
-2026-10-06). The owner answers on the page, often from another device, so a page that cannot save
+A request, and a decision with one question and a line or two of background, go in chat
+(`rules:pages` §0). A design under discussion goes on a decision page that takes answers: "i
+prefer to have discussions via artifacts rather than markdown documents because it is easier
+for you and i to collaborate" (photo-wall, 2026-10-06). The owner answers on the page, often from another device, so a page that cannot save
 answers loses them ("I tried to answer in the artifact, but there's no way to save my answers").
 A private project had the opposite answer three days earlier ("stop writing artifacts, because I
 am not reading them"), after a long design page was republished from v8 to v14 while the owner settled

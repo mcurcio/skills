@@ -27,7 +27,7 @@ slice cut, and no preflight that re-runs a baseline a setup step already ran.
 
 ## 1. What stays from the design phase (unchanged, binding)
 
-- ONE design document per owner gate, written per the `workflow:design-doc` skill, reviewed
+- ONE decision page per owner gate, written per the `workflow:design-doc` skill, reviewed
   by the owner on a PR. Merge is acceptance.
 - Adversarial, multi-lens review of the **design** (security, correctness,
   regression, completeness against the goals, plus a domain expert) before any code. Reviewers attack the
@@ -35,7 +35,7 @@ slice cut, and no preflight that re-runs a baseline a setup step already ran.
   not handed the bead list. This is where P0s are cheap.
 - The **tracer bullet** defined in the design: the thinnest end-to-end path through
   the riskiest seam (usually authz or data loss). Its named mutation probes are written on
-  the tracer slice's frozen page (§2), not in the design briefing, which `workflow:design-doc` keeps
+  the tracer slice's frozen page (§2), not on the gate's decision page, which `workflow:design-doc` keeps
   free of probes.
 
 ## 2. What replaces the code-architecture phase
@@ -279,7 +279,7 @@ Point the bead notes and memory at the handoff.
 Refactoring is ordinary work under this skill (owner, 2026-10-09: "these 'ralph loops' seem like
 overly specific versions of my generic workflow preferences"). Only how the work is found
 differs: a read-only finder lists candidates toward a target idiom. The finder stands in for §1
-(the design document, its review and the tracer) and for §2.1's slice list; everything else
+(the gate's decision page, its review and the tracer) and for §2.1's slice list; everything else
 holds, including the code architect's frozen page per slice (§2.2) and the security lens (§2.3).
 Candidates batch into few large slices (§3; a whole domain per slice, not one property) that
 land, fan out, and are verified, reviewed and fixed once at the end per §4; a red that outlasts

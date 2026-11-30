@@ -78,9 +78,9 @@ dependency health, testability, and maintainability.
   (data flows, state machines, protocol specs) documentation as the design
   warrants — the detailed layers at their own later gates
 
-## Gate documents
+## Gate pages
 
-Draft a gate document per the preloaded `workflow:design-doc` skill, within the altitude,
+Draft the gate's decision page per the preloaded `workflow:design-doc` skill, within the altitude,
 length cap and question cap your brief gives. The design philosophy and the
 owner's-language rules in `rules:global` bind every page.
 

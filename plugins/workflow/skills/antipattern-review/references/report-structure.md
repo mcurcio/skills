@@ -99,8 +99,9 @@ impossible. Examples: one line each (`file:line` in small print).
 
 ## Delivery
 
-- Publish the owner-facing report as a page (Artifact), or put it in a file in the repo the owner
-  can open; never a hidden config folder. A synthesizer returns the text; the main loop
+- Publish the owner-facing report as a report page (Artifact; it declares
+  `<meta name="page-kind" content="report">`, `rules:pages` §0), or put it in a file in the repo
+  the owner can open; never a hidden config folder. A synthesizer returns the text; the main loop
   publishes it. The technical report stays in working state.
 - Lead the spoken summary with the security findings and the action order — not a recap of method.
 - Offer concrete next steps: post as a PR review comment, file issues for the top trio, or spec the
