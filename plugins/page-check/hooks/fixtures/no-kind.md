@@ -1,3 +1,3 @@
-# No kind line
+# No kind comment first
 
-page-kind: report
+<!-- page-kind: report -->

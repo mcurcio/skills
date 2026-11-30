@@ -40,7 +40,8 @@ Prior art: the decision memo versus the information memo (one asks for a choice,
 informs); Diátaxis (tutorial, how-to, reference, explanation) for knowledge pages.
 
 - **Every page declares its kind:** `<meta name="page-kind" content="decision">` in an HTML page,
-  or `page-kind: decision` as the first line of a markdown page. A page's kind is one of
+  or the comment `<!-- page-kind: decision -->` as the first line of a markdown page (renderers
+  hide it). A page's kind is one of
   `decision`, `review`, `briefing`, `report` or `knowledge`; a request never goes out as a page.
 - The kind names what the page asks for. A "decision page" asks the owner to choose; his answers
   stay answers or the current choice, never "decisions" (`workflow:design-doc` Rule 2).

@@ -101,13 +101,14 @@ it by hand.
 
 `page-check` checks each page the Artifact tool publishes, before it goes out. Installing it is
 the opt-in: no other plugin needs it, and it needs none. It adds two PreToolUse hooks on the
-Artifact tool, which act only on a page publish (an `.html` or `.md` file):
+Artifact tool, which act only on a page publish (an `.html`, `.htm`, `.md` or `.markdown` file,
+in any case):
 
 - `hooks/gate.sh` (POSIX `sh`, no Node) blocks a page that does not declare its kind:
-  `<meta name="page-kind" content="K">` in HTML, or `page-kind: K` as the first line of Markdown,
-  with K one of `decision`, `review`, `briefing`, `report`, `knowledge` (the kinds are in
-  `rules:pages`). A request is never a page; it goes in chat. If the gate fails or times out, the
-  publish is blocked too (`"onFailure": "block"`).
+  `<meta name="page-kind" content="K">` in HTML (a commented-out tag does not count), or the
+  comment `<!-- page-kind: K -->` as the first line of Markdown (renderers hide it), with K one
+  of `decision`, `review`, `briefing`, `report`, `knowledge` (the kinds are in `rules:pages`). A request is never a page; it goes in chat. If the gate fails or times out
+  (after 10 seconds), the publish is blocked too (`"onFailure": "block"`).
 - A reader agent that has seen no drafts reads the page cold, with any screenshots in a
   `<page>.shots/` folder beside it, and blocks it with the smallest fixes when the reader cannot
   follow what it proposes, shows, asks or draws. The page and the hook input are data to the
@@ -120,7 +121,9 @@ Costs and limits:
 
 - The reader is pinned to `claude-sonnet-5-5`. Where that id is not available (Bedrock, Vertex),
   edit the hook's `model` in `plugins/page-check/hooks/hooks.json`.
-- One reader call per page publish, up to about 4 minutes; every republish is read again.
+- One reader call per page publish, up to about 4 minutes; every republish is read again. Claude
+  Code runs the hooks that match one event in parallel (its hooks reference), so the reader runs
+  even when the gate blocks the page: a missing kind does not save the reader call.
 - Agent hooks are experimental in Claude Code. The reader fails open: one that times out, fails
   or cannot reach its model does not block the publish, and a pass is silent, so the author
   cannot tell a pass from a read that never ran (`onFailure` applies only to command and HTTP
