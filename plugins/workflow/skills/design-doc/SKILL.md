@@ -8,9 +8,10 @@ description: Produce the ONE owner-gate decision page — scoped to the NEXT lay
 The deliverable of a design gate is one **decision page** (a page kind, `rules:pages` §0) the
 owner can review in a single sitting. It covers **one layer** of the architecture, and it is
 visual: the diagrams, tables and interface sketches carry the design, and prose only
-connects them. A gate with no question for the owner is a **review page** instead: it says what
-to check and how to answer, and shows the before and after (item 2 of the page structure), never
-just "reply fine". This file is the drafting craft; how any page for the owner is presented
+connects them. A gate that asks only for approval or redirection is a **review page** instead
+(its prompt: `rules:pages` §0): it says what to check and how to answer, and shows the before
+and after (item 2 of the page structure), never just "reply fine". Either one is the gate's
+**gate page**. This file is the drafting craft; how any page for the owner is presented
 (kind, first screen, comparison tables, linked terms, the design pass, the cold read) is
 `rules:pages`, and whoever publishes the page (usually the main session) also reads
 `reference/publishing.md`.
@@ -52,8 +53,8 @@ will be used, because design patterns are encouraged". So every gate page, at ev
 
 **A gate is frame-level (owner, 2026-09-25).** It holds the requirements, one component picture
 with responsibilities, the 1-3 key flows, and a hierarchical bead outline (epic → logical
-units). It fits in 1-2 pages. Unit internals are explicitly "decided in that unit", never listed
-as open rows. Detailed up-front design locks in choices before implementation reveals the real
+units). A first draft fits in 1-2 pages (a guide: context a cold read asked for stays). Unit
+internals are explicitly "decided in that unit", never listed as open rows. Detailed up-front design locks in choices before implementation reveals the real
 scope, and a long multi-question page cannot be reviewed by a human.
 
 **Domain boundaries come before any mechanism (owner, 2026-10-24):** "Instead of going straight to
@@ -223,12 +224,15 @@ Keep a one-line history in the footer, not a section.
   Never fold findings in as mechanisms: that is how pages grew 79 → 97 → 134 KB over two rounds
   and put work in a context that was not its domain.
 - **A revision is the same length or shorter,** unless a cold read found missing context
-  (owner, 2026-11-30; `rules:pages` §5). After the answers settle, run a separate
-  condense pass before republishing: keep the full design in working state and cut the page back
-  to its layer's altitude (guide: ≤70 KB, about 20,000 px tall at 400 px wide).
-- **The review cap never permits publishing.** Reaching the 2-cycle review cap with findings still open, or two failed
-  cold reads (`rules:pages` §7), means re-derive the layer, or tell the owner in chat what is
-  stuck; never publish the page as it stands.
+  (owner, 2026-11-30, answered yes to agent wording; general guidance; `rules:pages` §5). After
+  the answers settle, run a separate condense pass before republishing: keep the full design in
+  working state and cut the page back to its layer's altitude (guide: ≤70 KB, about 20,000 px
+  tall at 400 px wide). The condense pass keeps the visible context a cold read asked for.
+- **The review cap never permits publishing.** The design review runs at most 2 revise cycles
+  (`workflow:orchestrator` §Design-first pipeline). Reaching that cap with findings still open,
+  or two failed cold reads (`rules:pages` §7), means re-derive the layer, or tell the owner in
+  chat what is stuck; never publish the page as it stands. An unattended run persists the page
+  unpublished, notifies what is stuck and ends.
 - **Prefer drafting a frame inline** in the main loop over a large design workflow.
 - **Write it once, at the synthesis step, after the layer survives review.**
   A revision republishes the same page, and a review round becomes one
@@ -248,7 +252,7 @@ publishes it. Publishing, saved answers and the durable PR record: `reference/pu
 
 - The layer is named on the where-am-I strip, and nothing on the page belongs to a deeper layer.
 - The canonical shape section names the domain changes imposed and the patterns used.
-- Frame-level: 1-2 pages; unit internals deferred to their units; a bead outline at a
+- Frame-level: about 1-2 pages for a first draft; unit internals deferred to their units; a bead outline at a
   delivery gate.
 - Requirements and design choices are separate sections with separate labels.
   Every requirement has a source.
@@ -263,7 +267,7 @@ publishes it. Publishing, saved answers and the durable PR record: `reference/pu
 - Every flowchart reaches the owner as a rendered picture.
 - "Ruling" and "locked" never describe an owner answer or general statement; "decision" describes only a rule the owner explicitly stated as one, or names the page kind ("decision page").
 - Every section leads with a visual. No paragraph longer than three sentences.
-- The page declares its kind (decision, or review when nothing is asked), quotes the owner's
+- The page declares its kind (decision, or review when it asks only for approval), quotes the owner's
   request, and shows the before and after.
 - The page passes the `rules:pages` checklist (linked terms, settled vs open, the design pass,
   the cold read).
@@ -272,7 +276,7 @@ publishes it. Publishing, saved answers and the durable PR record: `reference/pu
 - At most 3 questions, each with the recommended option, alternatives and their
   costs, where it has options. A conflict with a requirement is a Requirements question.
 - A revision is no longer than the page it replaces, unless a cold read found missing context
-  (owner, 2026-11-30).
+  (owner, 2026-11-30, answered yes to agent wording; general guidance).
 - Costs stated, never sold. Placeholder numbers say so.
 - Each stated end goal names the step or layer that delivers it; none is left unowned
   (`rules:global`, goal-oriented).

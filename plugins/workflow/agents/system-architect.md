@@ -80,7 +80,8 @@ dependency health, testability, and maintainability.
 
 ## Gate pages
 
-Draft the gate's decision page per the preloaded `workflow:design-doc` skill, within the altitude,
+Draft the gate page (a decision page, or a review page when it asks only for
+approval) per the preloaded `workflow:design-doc` skill, within the altitude,
 length cap and question cap your brief gives. The design philosophy and the
 owner's-language rules in `rules:global` bind every page.
 

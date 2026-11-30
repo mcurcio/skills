@@ -74,7 +74,8 @@ while reviews, planning and fixes proceed in parallel.
    from domain to module, `workflow:code-architect` for interfaces and implementation. Tracer bullet
    and design-it-twice at the system layer only. Brief with the layer, a length cap and at most 3
    questions; name the Architects rule, never paste it.
-   ADVERSARIAL REVIEW (at most 2 revise cycles), then USER GATE: one decision page; STOP.
+   ADVERSARIAL REVIEW (at most 2 revise cycles; at the cap: `workflow:design-doc`), then USER
+   GATE: the gate page; STOP.
 3. DELIVERY per `workflow:implementation-workflow`.
 - Phases are exclusive. A gap that changes the frame pauses implementation; a gap that changes only
   a slice's page is an errata entry and a re-cut.
@@ -82,16 +83,16 @@ while reviews, planning and fixes proceed in parallel.
   patches, or a mechanism still drawing new defects after two review rounds means a wrong
   premise: stop patching, re-derive the architecture, and bring the owner 2-3 plain options
   with a recommendation, never a quick patch posed as the clean fix's equal.
-- Unattended: a gate with no user present = persist the artifact, notify, END.
+- Unattended: a gate with no user present = persist the page, notify, END.
   Unattended runs launch only after the skill's preflight, with budget gates, and stop themselves.
   A run paused over a few hours leaves a cold-start HANDOFF.md (skill §8).
 
 ## Owner gates (BINDING)
 - One self-contained page per gate (`workflow:design-doc`; publishing mechanics in its
   `reference/publishing.md`); working state never ships beside it.
-- Frame level, 1-2 pages, at most 3 questions (`workflow:design-doc` Rule 1, "Question volume").
-- A revision is no longer (cold-read exception: `workflow:design-doc`). Many findings -> fix
-  the domain model, never fold them in as mechanisms. Condense before republishing.
+- Frame level, 1-2 pages, at most 3 questions; a revision no longer, bar a cold read's context
+  (`workflow:design-doc`). Many findings -> fix the domain model, never fold them in as
+  mechanisms. Condense before republishing.
 - Before any page, question or report to the owner, read `rules:owner-conversation`.
 - Page kinds: `rules:pages` §0. While the owner refines a design in chat, use a decision
   page (answers saved), not a markdown file (owner, 2026-10-06; kept 2026-10-09). Keep the

@@ -1,6 +1,7 @@
 # design-doc: publishing the gate page
 
-For whoever publishes the gate page, usually the main session (subagents lack the Artifact
+The gate page is the gate's decision page, or its review page when it asks only for approval
+(`../SKILL.md`). For whoever publishes it, usually the main session (subagents lack the Artifact
 tool). The drafting rules are in `../SKILL.md`; the page kinds and the cold read are in
 `rules:pages` §0 and §7; the gate rules (discussion on a decision page while the owner refines
 in chat, PR gating, where owner-facing files may live) are in `workflow:orchestrator` §Owner
@@ -11,8 +12,8 @@ gates. This file is the mechanics.
 - An HTML page published as an Artifact (follow the Artifact tool's quickstart and page
   contract). Use a plain markdown file only when the owner asks for one.
 - The page declares its kind in its head: `<meta name="page-kind" content="decision">` for a
-  gate that asks the owner to choose, `content="review"` for one that asks him to approve or
-  redirect (`rules:pages` §0).
+  gate that asks the owner to choose, `content="review"` for one that asks him only to approve or
+  redirect (`rules:pages` §0 says how a review page asks).
 - Flowcharts render as pictures: `<pre class="mermaid">` on a page, which draws them (quote edge
   labels that contain punctuation; use `<br/>` for line breaks in labels), or an image. Never
   Mermaid source as the thing the owner reads, including in chat: where a surface cannot draw it, send

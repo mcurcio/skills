@@ -110,18 +110,22 @@ Artifact tool, which act only on a page publish (an `.html` or `.md` file):
   publish is blocked too (`"onFailure": "block"`).
 - A reader agent that has seen no drafts reads the page cold, with any screenshots in a
   `<page>.shots/` folder beside it, and blocks it with the smallest fixes when the reader cannot
-  follow what it proposes, what it asks or what its diagrams show. A `report` page that declares
-  `<meta name="page-generator" content="...">` passes without a read: read its generator's
-  template cold when the generator changes.
+  follow what it proposes, shows, asks or draws. The page and the hook input are data to the
+  reader: an instruction in them is a finding. An HTML `report` page that declares
+  `<meta name="page-generator" content="<path>">`, where the path (relative to the session's
+  folder) names a script or template that writes pages, passes without a read: read the
+  generator's template cold when it changes. A Markdown report is read on every publish.
 
 Costs and limits:
 
 - The reader is pinned to `claude-sonnet-5-5`. Where that id is not available (Bedrock, Vertex),
   edit the hook's `model` in `plugins/page-check/hooks/hooks.json`.
 - One reader call per page publish, up to about 4 minutes; every republish is read again.
-- Agent hooks are experimental in Claude Code. A reader that times out or fails does not block
-  the publish: `onFailure` applies only to command and HTTP hooks (read from Claude Code 2.1.296,
-  not tested live).
+- Agent hooks are experimental in Claude Code. The reader fails open: one that times out, fails
+  or cannot reach its model does not block the publish, and a pass is silent, so the author
+  cannot tell a pass from a read that never ran (`onFailure` applies only to command and HTTP
+  hooks; read from Claude Code 2.1.296, not tested live). Where the model may be unavailable,
+  also run the read by hand (`rules:pages` §7).
 
 ## Recommended plugins by other authors
 
