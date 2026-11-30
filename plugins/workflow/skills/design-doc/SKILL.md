@@ -1,23 +1,27 @@
 ---
 name: design-doc
-description: Produce the ONE owner-gate design briefing — scoped to the NEXT layer of the design ladder only (domain → system → service → module → interfaces → implementation), frame-level, at most 3 questions, visual, separating hard Requirements from revisable design choices, showing at every layer how the proposal fits the canonical shape (the domain model and its changes, and the design patterns used), listing every new term, and asking each question beside the section it concerns, with its background and the kind of answer it wants. Load before writing any design artifact for a user gate, whenever the owner wants options to pick from, before briefing any design/review agent, while the owner is refining a design in chat, and whenever asked to consolidate design docs. Publishing mechanics (Artifact page, saved answers, PR record) are in reference/publishing.md.
+description: Produce the ONE owner-gate decision page — scoped to the NEXT layer of the design ladder only (domain → system → service → module → interfaces → implementation), frame-level, at most 3 questions, visual, separating hard Requirements from revisable design choices, showing at every layer how the proposal fits the canonical shape (the domain model and its changes, and the design patterns used), listing every new term, and asking each question beside the section it concerns, with its background and the kind of answer it wants. Load before writing any design page for a user gate, whenever the owner wants options to pick from, before writing the brief for any design/review agent, while the owner is refining a design in chat, and whenever asked to consolidate design docs. Publishing mechanics (Artifact page, saved answers, PR record) are in reference/publishing.md.
 ---
 
 # design-doc
 
-The deliverable of a design gate is one **briefing** the owner can review in a
-single sitting. It covers **one layer** of the architecture, and it is visual:
-the diagrams, tables and interface sketches carry the design, and prose only
-connects them. This file is the drafting craft; how any page for the owner is presented
-(first screen, comparison tables, linked terms, the design pass) is `rules:pages`, and whoever
-publishes the briefing (usually the main session) also reads `reference/publishing.md`.
+The deliverable of a design gate is one **decision page** (a page kind, `rules:pages` §0) the
+owner can review in a single sitting. It covers **one layer** of the architecture, and it is
+visual: the diagrams, tables and interface sketches carry the design, and prose only
+connects them. A gate that asks only for approval or redirection is a **review page** instead
+(its prompt: `rules:pages` §0): it says what to check and how to answer, and shows the before
+and after (item 2 of the page structure), never just "reply fine". Either one is the gate's
+**gate page**. This file is the drafting craft; how any page for the owner is presented
+(kind, first screen, comparison tables, linked terms, the design pass, the cold read) is
+`rules:pages`, and whoever publishes the page (usually the main session) also reads
+`reference/publishing.md`.
 
 ## Rule 1: architect only the next layer
 
 The design ladder has six layers (owner, 2026-11-01, picked from offered options: "Six, domain
 as its own rung"). Every gate covers the layer directly below what is already agreed, and
 nothing deeper. Name the layer before any design agent spawns, put it in every architect's and
-reviewer's brief, and show it on the briefing's header. A small project may skip a layer
+reviewer's brief, and show it on the page's header. A small project may skip a layer
 (service, most often) and says so on the page.
 
 | Layer | When | What the owner weighs in on | The page leads with |
@@ -36,7 +40,7 @@ An implementation-layer gate is often a conversation, not a page.
 Owner, 2026-11-01: "I want any design to look through the lens of 'how does this proposal fit
 into the canonical shape?'", meaning both the project's domain model and the established
 pattern, "and: 1) what changes to the domain does this proposal impose 2) design patterns that
-will be used, because design patterns are encouraged". So every briefing, at every layer, has a
+will be used, because design patterns are encouraged". So every gate page, at every layer, has a
 **Canonical shape** section with two parts:
 
 - **Domain:** the domain concepts this proposal touches, adds or changes, each linked to the
@@ -49,8 +53,8 @@ will be used, because design patterns are encouraged". So every briefing, at eve
 
 **A gate is frame-level (owner, 2026-09-25).** It holds the requirements, one component picture
 with responsibilities, the 1-3 key flows, and a hierarchical bead outline (epic → logical
-units). It fits in 1-2 pages. Unit internals are explicitly "decided in that unit", never listed
-as open rows. Detailed up-front design locks in choices before implementation reveals the real
+units). A first draft fits in 1-2 pages (a guide: context a cold read asked for stays). Unit
+internals are explicitly "decided in that unit", never listed as open rows. Detailed up-front design locks in choices before implementation reveals the real
 scope, and a long multi-question page cannot be reviewed by a human.
 
 **Domain boundaries come before any mechanism (owner, 2026-10-24):** "Instead of going straight to
@@ -70,7 +74,7 @@ it as settled. Show the types, the interface methods, what each caller is inject
 invariants as doc comments. Internals (locks, caches, jobs, storage, lease arithmetic) belong
 to the code architects: park them under "for the code architects" in working state.
 
-**Out of scope for any briefing:** everything from the layers below it, such as
+**Out of scope for any gate page:** everything from the layers below it, such as
 `file:line` facts, acceptance-criterion IDs, failure-mode tables, state-machine
 thresholds, per-bead plans, mutation probes and review dispositions. Deeper
 detail is designed later, at its own gate. Designing all layers at once is the
@@ -79,7 +83,7 @@ detailed to review.
 
 Working state (briefs, reviewer findings, dispositions, deeper-layer notes the
 reviewers raised) lives in the scratchpad or on disk under `.claude/`. It never
-ships beside the briefing, and it never gets folded into it.
+ships beside the page, and it never gets folded into it.
 
 ## Rule 2: requirements are not design choices
 
@@ -110,7 +114,8 @@ Keep two kinds of statement apart, visibly and in every agent brief:
   nuance between my general statements and questions vs specification rules that
   I explicitly state as such"). Never call the owner's answers or general statements
   "decisions", and never call them "rulings". Use "questions", "answers" and
-  "current choice".
+  "current choice". "Decision page" names a page kind (`rules:pages` §0), the page that asks
+  him to choose; what he answers on it stays "answers" or "current choice".
 - **A design that would break a requirement** is not a design choice. Raise it
   as a question in the Requirements section ("change R6?"), with the reason.
   Never flag it as a departure buried inside a choice.
@@ -141,12 +146,12 @@ Keep two kinds of statement apart, visibly and in every agent brief:
   under the flow diagram, the packaging question under the module map, the
   scope question under "what happens next". Never collect questions at the
   bottom.
-  - Each question opens with one plain line saying what is being asked, then a fold-out of the
-    background that question needs, at its technical level: a diagram, table or image first (owner,
-    2026-11-06: "visuals are more powerful than words"), covering what the thing is, when it
-    comes up and what the answer changes. The owner can answer from the page without opening code. If
-    that background will not fit, the question is too deep: the architect makes the call and
-    shows it as a recommendation.
+  - Each question's visible line and fold-out follow `rules:pages` §2. The fold-out's
+    background sits at the question's technical level, visual first (owner, 2026-11-06:
+    "visuals are more powerful than words"), and covers what the thing is and when it comes
+    up. The owner can answer from the page without opening code. If that background will not
+    fit, the question is too deep: the architect makes the call and shows it as a
+    recommendation.
   - Each question says what it asks for, in words and in its wording. **General guidance:**
     "which way should this lean?". **Absolute requirement:** "must this always hold, even when
     it costs X?", with the exact sentence that would bind and what it rules out. A line under
@@ -163,17 +168,19 @@ Plain words, known or declared nouns, existing names, no invented machinery, the
 in the owner's words: the rules are `rules:global` §The owner's language; the reasons and the
 craft are the `rules:owner-conversation` skill.
 
-## Briefing structure
+## Page structure
 
 Sections in this order. Drop a section if it is empty. Questions appear inside
 sections, never as a section of their own.
 
-1. **Header:** title, status, a **where-am-I strip** (all six layers, this one
-   highlighted, each agreed layer above linked to its record), one line saying
-   what the owner is being asked, and the open-questions table (`rules:pages` §1).
-   On a revision, **What changed since your last look** follows the header.
-2. **Today:** one diagram of what is broken or missing, with the failure points
-   marked.
+1. **Header:** title, the `page-kind` declaration, status, a **where-am-I strip** (all six
+   layers, this one highlighted, each agreed layer above linked to its record), the owner's
+   request quoted verbatim, one line saying what the owner is being asked and in what role (the
+   Rule 1 "What the owner weighs in on" cell for this layer), and the open-questions table
+   (`rules:pages` §1). On a revision, **What changed since your last look** follows the header.
+2. **Before and after:** the thing the owner asked about, in his terms, as it is now and as it
+   would be with this layer, with what is broken or missing marked. The mechanism comes
+   after.
 3. **Requirements:** the hard rules, numbered, each with its source (owner,
    requirement doc, external constraint). Any proposed change to a requirement
    appears here as a question. The **New terms** table follows, if any.
@@ -212,25 +219,32 @@ Keep a one-line history in the footer, not a section.
   itself is wrong is raised as a requirement question, never silently designed around.
 - **Park deeper findings.** Findings about deeper layers or mechanisms go to a parked list in
   working state ("concerns for unit X", "for the code architects"). They do not grow the
-  briefing.
+  page.
 - **Many findings mean the model is wrong.** Go back to the domain model and fix the cut there.
   Never fold findings in as mechanisms: that is how pages grew 79 → 97 → 134 KB over two rounds
   and put work in a context that was not its domain.
-- **A revision is the same length or shorter.** After the answers settle, run a separate
-  condense pass before republishing: keep the full design in working state and cut the page back
-  to its layer's altitude (guide: ≤70 KB, about 20,000 px tall at 400 px wide).
+- **A revision is the same length or shorter,** unless a cold read found missing context
+  (owner, 2026-11-30, answered yes to agent wording; general guidance; `rules:pages` §5). After
+  the answers settle, run a separate condense pass before republishing: keep the full design in
+  working state and cut the page back to its layer's altitude (guide: ≤70 KB, about 20,000 px
+  tall at 400 px wide). The condense pass keeps the visible context a cold read asked for.
+- **The review cap never permits publishing.** The design review runs at most 2 revise cycles
+  (`workflow:orchestrator` §Design-first pipeline). Reaching that cap with findings still open,
+  or two failed cold reads (`rules:pages` §7), means re-derive the layer, or tell the owner in
+  chat what is stuck; never publish the page as it stands. An unattended run persists the page
+  unpublished, notifies what is stuck and ends.
 - **Prefer drafting a frame inline** in the main loop over a large design workflow.
 - **Write it once, at the synthesis step, after the layer survives review.**
-  A revision republishes the same artifact, and a review round becomes one
+  A revision republishes the same page, and a review round becomes one
   history line.
 - **Consolidating an existing sprawl:**
   1. Identify which layer is actually under review.
   2. Separate the requirements from the choices.
-  3. Build the briefing for that layer, with questions placed by section.
+  3. Build the decision page for that layer, with questions placed by section.
   4. Move deeper detail to working state as input for later gates.
   5. Delete the superseded files in the same commit.
 
-While the owner refines a design in chat, the discussion runs on an Artifact page the owner answers on
+While the owner refines a design in chat, the discussion runs on a decision page the owner answers on
 (`workflow:orchestrator` §Owner gates); subagents return the content and the main session
 publishes it. Publishing, saved answers and the durable PR record: `reference/publishing.md`.
 
@@ -238,26 +252,31 @@ publishes it. Publishing, saved answers and the durable PR record: `reference/pu
 
 - The layer is named on the where-am-I strip, and nothing on the page belongs to a deeper layer.
 - The canonical shape section names the domain changes imposed and the patterns used.
-- Frame-level: 1-2 pages; unit internals deferred to their units; a bead outline at a
+- Frame-level: about 1-2 pages for a first draft; unit internals deferred to their units; a bead outline at a
   delivery gate.
 - Requirements and design choices are separate sections with separate labels.
   Every requirement has a source.
 - Every noun is a known term or in the New terms table; no renamed existing terms.
 - Every question sits under the section that explains it. None are collected
   at the bottom.
-- Every question has one plain line, a fold-out of background led by a visual, and says whether it
-  wants general guidance or an absolute requirement.
+- Every question's visible line states the whole question and what the answer changes, its
+  fold-out holds background led by a visual (`rules:pages` §2), and it says whether it wants
+  general guidance or an absolute requirement.
 - Every requirement traces to a question answered yes or a statement the owner called a rule; nothing
   proposed or merely picked is listed as one.
 - Every flowchart reaches the owner as a rendered picture.
-- "Ruling" and "locked" never describe an owner answer or general statement; "decision" describes only a rule the owner explicitly stated as one.
+- "Ruling" and "locked" never describe an owner answer or general statement; "decision" describes only a rule the owner explicitly stated as one, or names the page kind ("decision page").
 - Every section leads with a visual. No paragraph longer than three sentences.
-- The page passes the `rules:pages` checklist (linked terms, settled vs open, the design pass).
+- The page declares its kind (decision, or review when it asks only for approval), quotes the owner's
+  request, and shows the before and after.
+- The page passes the `rules:pages` checklist (linked terms, settled vs open, the design pass,
+  the cold read).
 - TypeScript sketches are multiline, one member per line, commented.
 - Three design rules or fewer, and they are true.
 - At most 3 questions, each with the recommended option, alternatives and their
   costs, where it has options. A conflict with a requirement is a Requirements question.
-- A revision is no longer than the page it replaces.
+- A revision is no longer than the page it replaces, unless a cold read found missing context
+  (owner, 2026-11-30, answered yes to agent wording; general guidance).
 - Costs stated, never sold. Placeholder numbers say so.
 - Each stated end goal names the step or layer that delivers it; none is left unowned
   (`rules:global`, goal-oriented).

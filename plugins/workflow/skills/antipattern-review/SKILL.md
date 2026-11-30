@@ -177,8 +177,8 @@ produce this shape directly, under a hard length cap:
 - Lead with a one-screen summary table ordered by user impact; technical cluster ids in
   small print only.
 
-Deliver it as a published page (Artifact), or a file in the repo the owner can open, never a
-file in a hidden config folder. A synthesizer subagent returns the text in its result and
+Deliver it as a report page (`rules:pages` §0; it declares `page-kind` report) published as an
+Artifact, or a file in the repo the owner can open, never a file in a hidden config folder. A synthesizer subagent returns the text in its result and
 the main loop publishes it. Then give a tight spoken summary leading with the
 security-relevant findings. Offer concrete next steps (post as PR review, file issues, spec
 the top fix test-first) rather than trailing off.

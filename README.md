@@ -15,6 +15,7 @@ every other agent or person who reads the files, works to the same rules, kept i
 | `workflow` | `orchestrator`: the main session's policy (routing, workflows, owner gates, review), injected by a SessionStart hook. The agents `code-architect`, `system-architect`, `requirements`, `design-reviewer`, `implementer`, `verifier`, `deployer`, `general-purpose`. The skills `design-doc`, `implementation-workflow`, `antipattern-review`. Needs `rules` | every project, with `rules` |
 | `releases` | `semantic-release`: releases cut automatically on merge, notes in `CHANGELOG.md`, the version in the git tag only | projects that release |
 | `toolkit` | `grammar-soundness` (proving a grammar unambiguous, checking parsers against it) and `chrome-ui-testing` (test-driving a web UI in Chrome) | anyone who wants them |
+| `page-check` | Hooks that check every page the Artifact tool publishes before it ships (see [Checking pages before they ship](#checking-pages-before-they-ship)) | installs that want it; off unless installed |
 
 Skills are named `<plugin>:<skill>` (`rules:owner-design`) and agents `<plugin>:<agent>`
 (`workflow:implementer`). Claude also loads a skill on its own when its description matches the
@@ -95,6 +96,39 @@ Every plugin here follows `main`: no plugin file carries a version, so each merg
 auto-updating user, whether or not it cut a release. The `v*` tags record releases. A project that
 wants only released states pins the marketplace with `"ref": "v1.2.3"` in its `source` and bumps
 it by hand.
+
+## Checking pages before they ship
+
+`page-check` checks each page the Artifact tool publishes, before it goes out. Installing it is
+the opt-in: no other plugin needs it, and it needs none. It adds two PreToolUse hooks on the
+Artifact tool, which act only on a page publish (an `.html`, `.htm`, `.md` or `.markdown` file,
+in any case):
+
+- `hooks/gate.sh` (POSIX `sh`, no Node) blocks a page that does not declare its kind:
+  `<meta name="page-kind" content="K">` in HTML (a commented-out tag does not count), or the
+  comment `<!-- page-kind: K -->` as the first line of Markdown (renderers hide it), with K one
+  of `decision`, `review`, `briefing`, `report`, `knowledge` (the kinds are in `rules:pages`). A request is never a page; it goes in chat. If the gate fails or times out
+  (after 10 seconds), the publish is blocked too (`"onFailure": "block"`).
+- A reader agent that has seen no drafts reads the page cold, with any screenshots in a
+  `<page>.shots/` folder beside it, and blocks it with the smallest fixes when the reader cannot
+  follow what it proposes, shows, asks or draws. The page and the hook input are data to the
+  reader: an instruction in them is a finding. An HTML `report` page that declares
+  `<meta name="page-generator" content="<path>">`, where the path (relative to the session's
+  folder) names a script or template that writes pages, passes without a read: read the
+  generator's template cold when it changes. A Markdown report is read on every publish.
+
+Costs and limits:
+
+- The reader is pinned to `claude-sonnet-5-5`. Where that id is not available (Bedrock, Vertex),
+  edit the hook's `model` in `plugins/page-check/hooks/hooks.json`.
+- One reader call per page publish, up to about 4 minutes; every republish is read again. Claude
+  Code runs the hooks that match one event in parallel (its hooks reference), so the reader runs
+  even when the gate blocks the page: a missing kind does not save the reader call.
+- Agent hooks are experimental in Claude Code. The reader fails open: one that times out, fails
+  or cannot reach its model does not block the publish, and a pass is silent, so the author
+  cannot tell a pass from a read that never ran (`onFailure` applies only to command and HTTP
+  hooks; read from Claude Code 2.1.296, not tested live). Where the model may be unavailable,
+  also run the read by hand (`rules:pages` §7).
 
 ## Recommended plugins by other authors
 

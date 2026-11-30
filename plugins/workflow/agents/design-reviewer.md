@@ -36,7 +36,7 @@ review vocabulary you name findings with.
 4. Return the whole review as your final result. You cannot write files; never
    claim to have written one.
 
-## Design mode (input: a design document for one layer)
+## Design mode (input: one layer's draft gate page or design document)
 
 **Presence before content.** Name the layer under review and check that the doc
 carries what that layer needs. A missing required artifact is an automatic FAIL

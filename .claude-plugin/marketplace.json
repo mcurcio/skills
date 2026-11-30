@@ -26,6 +26,11 @@
       "name": "toolkit",
       "source": "./plugins/toolkit",
       "category": "development"
+    },
+    {
+      "name": "page-check",
+      "source": "./plugins/page-check",
+      "category": "development"
     }
   ]
 }

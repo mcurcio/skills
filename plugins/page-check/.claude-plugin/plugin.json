@@ -1,0 +1,7 @@
+{
+  "name": "page-check",
+  "description": "Checks every page the Artifact tool publishes before it ships: the page must declare its kind, and a fresh reader who has seen no drafts must be able to follow it cold. Opt in by installing it. The reader fails open: a read that times out or cannot reach its model lets the page through.",
+  "author": { "name": "Matt Curcio", "url": "https://github.com/mcurcio" },
+  "homepage": "https://github.com/mcurcio/skills",
+  "repository": "https://github.com/mcurcio/skills"
+}
