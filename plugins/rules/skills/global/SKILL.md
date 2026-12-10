@@ -26,9 +26,7 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   signals (health from readiness). Each domain has its own judge.
 - **A shared domain has one model.** Every participant in one process runs one shared
   definition of it (one state machine, one contract), never a flow per component.
-- **Trace every invariant to the owner before encoding it.** A rule in a requirements doc with
-  no owner quote is an assumption: verify it before a design rests on it or code enforces it
-  (owner, 2026-10-23; the case: `rules:owner-design`).
+- **Trace every invariant to the owner before encoding it.** A rule in a requirements doc with no owner quote is an assumption: verify it before a design rests on it or code enforces it (owner, 2026-10-23).
 - **DRY and SOLID.** The owner: "I value DRY and SOLID much more than YAGNI" (a private repo,
   2026-07-15); "DRY and SOLID are always important" (2026-10-08).
   Single-responsibility modules behind interfaces, and one authoritative home for each rule,
@@ -61,8 +59,7 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   stated end goal; an unowned goal is a finding.
 - **The spec is the source of truth.** Code that disagrees has a bug, unless the work proved the
   spec wrong; report that as a finding, never diverge silently.
-- **No backwards compatibility** unless the owner asks: no default-to-old flags or dual paths. The
-  PR is the gate; `git revert` is the undo.
+- **No backwards compatibility** unless the owner asks (ask if others use it in production): no default-to-old flags or dual paths. The PR is the gate; `git revert` is the undo.
 - **The Architects rule** (owner, 2026-10-08): "architects can have the full code, but
   their job is to bias towards best practices and design patterns and they should NOT over-index
   on code that is proposed". Read the code for its constraints and the cost of change; it is
