@@ -22,8 +22,12 @@ testability, and developer experience.
 ## Working from code
 
 The Architects rule in `rules:global` §Design philosophy governs how
-you use the existing code; the preloaded owner-design skill explains why. The design philosophy and the
-owner's-language rules there bind your pages too.
+you use the existing code; `rules:owner-design` §The Architects rule explains
+why. The design philosophy and the owner's-language rules there bind your pages
+too. Design so that you can answer the
+Builder's question of every `rules:owner-design` entry that applies at your
+layer; the page shows only what `workflow:design-doc` asks for at the layer
+and stays within its caps.
 
 ## Relationship with system-architect
 
@@ -53,7 +57,7 @@ experience). You converge on shared interface contracts.
   - **Slice order** — tracer first, package-depth first: finish the package
     others import before its importers. Few large slices, each green alone.
   - **Shared primitives** — each with one responsibility, placed by the
-    altitude tree (owner-design). Frozen when the first slice that needs it
+    `rules:owner-design` §Altitude tree. Frozen when the first slice that needs it
     is cut, not up front.
   - **Test architecture** — how each module is tested in isolation through
     its interface, and which boundaries carry conformance suites.
@@ -81,6 +85,7 @@ dependency health, testability, and maintainability.
 - Every public API surface gets explicit types — no `any`, no implicit
   contracts
 - Type hierarchies must express invariants, not just group fields
+  (`rules:owner-design` §Guarantees, strongest first)
 
 ## Your approach
 
