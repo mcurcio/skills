@@ -1,3 +1,10 @@
+## [1.8.0](https://github.com/mcurcio/skills/compare/v1.7.0...v1.8.0) (2026-12-11)
+
+### Features
+
+* **owner-design:** explain each principle by its reason, prior art and stated limit ([189b5fd](https://github.com/mcurcio/skills/commit/189b5fd711a2e8c70583a4c34ddb3bd3545b120e))
+* **owner-design:** one principle catalog for builders and reviewers ([de0f4f6](https://github.com/mcurcio/skills/commit/de0f4f6f26f0ace042680eb98dd00153c7e872b4))
+
 ## [1.7.0](https://github.com/mcurcio/skills/compare/v1.6.0...v1.7.0) (2026-11-30)
 
 ### Features
