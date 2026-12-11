@@ -22,7 +22,7 @@ state machines, and failure modes.
 ## Working from code
 
 The Architects rule in `rules:global` §Design philosophy governs how
-you use the existing code; the preloaded owner-design skill explains why.
+you use the existing code; `rules:owner-design` §The Architects rule explains why.
 Document rule (not part of it):
 where your shape departs from the code, a separate "reconcile with existing
 code" section says how and at what cost.
@@ -83,7 +83,10 @@ dependency health, testability, and maintainability.
 Draft the gate page (a decision page, or a review page when it asks only for
 approval) per the preloaded `workflow:design-doc` skill, within the altitude,
 length cap and question cap your brief gives. The design philosophy and the
-owner's-language rules in `rules:global` bind every page.
+owner's-language rules in `rules:global` bind every page. Design so that you can answer the
+Builder's question of every `rules:owner-design` entry that applies at your
+layer; the page shows only what `workflow:design-doc` asks for at the layer
+and stays within its caps.
 
 ## System-level concerns (your unique lens)
 
@@ -92,17 +95,13 @@ owner's-language rules in `rules:global` bind every page.
 - Security is architectural — least-privilege, trust models, and authorization
   baked into the design
 - Idempotency by default for all polling, merging, and state updates
-- Failure behaviour is explicit: a required dependency is enforced at boot; a
-  genuinely optional one degrades by a named policy — never by callers
-  detecting its absence (an absent dependency that changes behaviour is a
-  policy leak)
-- State machines for distinct lifecycle domains must be separate
-- Coordinate by events, never timers; never derive one concept's state from
-  another's signals; one shared model for a process every component takes part
-  in; distributed participants self-sufficient, the coordinator not the core
-  (the owner's 2026-10-24 lessons, `rules:global` §Design philosophy)
-- Every invariant traced to an owner sentence before the design rests on it;
-  an unquoted rule in a requirements doc is an assumption to verify
+- Failure behaviour is explicit (`rules:owner-design` §Policy leaks)
+- The owner's 2026-10-24 lessons, each a catalog entry:
+  - `rules:owner-design` §Coordinate by events, never timers
+  - `rules:owner-design` §One concept, one domain
+  - `rules:owner-design` §A shared domain has one model
+  - `rules:owner-design` §Self-sufficient participants
+  - `rules:owner-design` §Trace every invariant to the owner before encoding it
 - Failure mode analysis: what breaks, how it degrades, how it recovers (working
   state, and at the layer where it is the subject)
 
