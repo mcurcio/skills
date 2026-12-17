@@ -83,10 +83,12 @@ claude plugin marketplace add mcurcio/skills || true
 sh "$HOME/.claude/plugins/marketplaces/mcurcio-skills/scripts/cloud-setup.sh" || true
 ```
 
-`scripts/cloud-setup.sh` installs every GitHub marketplace and plugin that any checked-out
-project's `.claude/settings.json` turns on, so one environment serves every project that opts in.
-It trusts those projects' settings as the trust dialog would have, so use it only in an
-environment whose repositories you trust.
+`scripts/cloud-setup.sh` installs, at user scope, the plugins [`cloud/settings.json`](cloud/settings.json)
+turns on, so every cloud session gets them, with or without a checked-out project. That file is
+the owner's baseline; change it by pull request. The script then installs every GitHub
+marketplace and plugin that any checked-out project's `.claude/settings.json` turns on, so one
+environment serves every project that opts in. It trusts those projects' settings as the trust
+dialog would have, so use it only in an environment whose repositories you trust.
 If any project has a `.beads/` directory, it also installs the pinned version of the beads issue
 tracker's CLI, `bd`. It installs the tool only and runs no `bd` command in a project.
 
