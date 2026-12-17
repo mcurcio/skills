@@ -46,10 +46,9 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   it and when, as its own columns written by the persistence layer (next rule), never
   derived from other data (permissions, history, logs). An append-only event table meets this
   through its rows (one event, its actor and time). Owner, 2026-10-24.
-- **Persistence lives behind repositories** (domain-driven design's layered architecture and
-  Repository pattern). All database work sits in the infrastructure layer's repositories
-  (one per aggregate, behind an interface, built on an ORM, ODM or query-builder); the domain
-  layer uses them, never the database.
+- **Persistence lives behind repositories.** All database work sits in the infrastructure
+  layer's repositories (one per aggregate, behind an interface, built on an ORM, ODM or
+  query-builder); the domain layer uses them, never the database.
   Cross-cutting persistence concerns (soft delete, audit-field stamping, tenancy filters) are
   applied once in that layer by an established library or the ORM's own feature (global
   query filters, scopes, soft-delete plugins), never hand-written per query. Soft delete is valid where it fits. Owner, 2026-10-24 (quoted in `rules:owner-design`).
@@ -88,7 +87,8 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
 ## Delivery
 - Work lands through a PR the owner reviews and merges: never merge it yourself, never push to
   main. Live systems change only through the repo's PR-driven deploy unless the owner asks for one.
-- Public repos hold nothing of the owner's setup (owner's rule, 2026-11-16; `rules:open-source`).
+- Public repos hold nothing of the owner's setup (owner's rule, 2026-11-16; `rules:open-source`),
+  except this rule set's repo, which records it (owner, 2026-12-17).
 - Commits follow Conventional Commits. Releases come only from the repo's automated flow after
   merge: never hand-tag, hand-edit a version or add a pre-merge release path. That flow is
   semantic-release, never release-please (owner, 2026-11-01, quoted in `rules:owner-delivery`);

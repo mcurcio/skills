@@ -7,7 +7,7 @@ description: How the owner's public open-source repos are built - a standalone, 
 
 The rule (a public repo holds nothing about the owner's setup) is in `rules:global` §Delivery;
 this page gives the owner's words and how to build a project that keeps it. It covers every
-public repo the owner builds.
+public repo the owner builds, with one exception at the end of §1.
 
 Owner's rule (stated 2026-11-15, called a rule 2026-11-16, a private project): "Public repos
 cannot contain any information about my specific setup and must be presented as if they are a
@@ -34,9 +34,15 @@ never imports, names or assumes the installation.
 Author identity is not setup: the owner's public name, GitHub handle and public email stay in
 the LICENSE, the package metadata and the repo's URLs.
 
-A repo that publishes the owner's own rules or profile (such as this rule set) is the owner's
-published profile, not a product (owner's guidance, 2026-11-17): it may name and quote the owner
-throughout and need not be generic, but it still holds no setup details.
+The one exception is the repo that publishes the owner's own rules (this rule set): it is an
+accounting of the owner's own configuration, not a product. It may name and quote the owner
+throughout, need not be generic (owner's guidance, 2026-11-17), and may hold the owner's
+configuration: plugin choices, environment setup, settings, host names. It never holds secrets,
+details of the owner's private projects, or the owner's email. The owner, 2026-12-17: "i would
+rather change the goals to allow my personal configuration to leak into this public repo. its an
+accounting of _my_ configuration; not an attempt to produce a general skill glossary for all
+developers." The same day the owner confirmed it applies only to that repo: every other public
+repo still holds nothing of the owner's setup.
 
 ## 2. Build for many users and topologies
 

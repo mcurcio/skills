@@ -83,10 +83,12 @@ claude plugin marketplace add mcurcio/skills || true
 sh "$HOME/.claude/plugins/marketplaces/mcurcio-skills/scripts/cloud-setup.sh" || true
 ```
 
-`scripts/cloud-setup.sh` installs every GitHub marketplace and plugin that any checked-out
-project's `.claude/settings.json` turns on, so one environment serves every project that opts in.
-It trusts those projects' settings as the trust dialog would have, so use it only in an
-environment whose repositories you trust.
+`scripts/cloud-setup.sh` installs, at user scope, the plugins [`cloud/settings.json`](cloud/settings.json)
+turns on, so every cloud session gets them, with or without a checked-out project. That file is
+the owner's baseline; change it by pull request. The script then installs every GitHub
+marketplace and plugin that any checked-out project's `.claude/settings.json` turns on, so one
+environment serves every project that opts in. It trusts those projects' settings as the trust
+dialog would have, so use it only in an environment whose repositories you trust.
 If any project has a `.beads/` directory, it also installs the pinned version of the beads issue
 tracker's CLI, `bd`. It installs the tool only and runs no `bd` command in a project.
 
@@ -156,9 +158,10 @@ at the end. Ponytail flags an interface with one implementation as unnecessary, 
   agents cite the entry, and `scripts/check.sh` checks that every citation names an entry.
 - Name a skill or agent in another plugin by its scoped name (`rules:owner-delivery`), and a
   file in the same plugin by `${CLAUDE_PLUGIN_ROOT}/...`, never by a path on your machine.
-- Nothing private: no local paths, email addresses, host names, secrets or details of private
-  projects. Cite a private project as "a private project".
-- This repo is public: `rules:open-source` applies.
+- This repo is public, and it records the owner's own configuration: plugin choices, environment
+  setup, settings and host names may go in. Nothing private: no secrets, email addresses, local
+  paths or details of private projects. Cite a private project as "a private project".
+- `rules:open-source` applies, with this repo as its one exception (its §1 says what may go in).
 - Run `scripts/check.sh` after `npm ci` (Node 24, see `.nvmrc`; set `CLAUDE` to your `claude`
   binary, or to `node_modules/.bin/claude`). CI runs the same on every pull request.
 - Plugin evals live in `evals/` and need a logged-in `claude` (CI does not run them). Run them

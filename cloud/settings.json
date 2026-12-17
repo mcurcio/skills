@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "rules@mcurcio-skills": true,
+    "workflow@mcurcio-skills": true,
+    "toolkit@mcurcio-skills": true,
+    "releases@mcurcio-skills": true
+  }
+}
