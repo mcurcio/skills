@@ -1,3 +1,10 @@
+## [1.9.0](https://github.com/mcurcio/skills/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+### Features
+
+* **cloud:** install the owner's baseline plugins in every cloud session ([6fcc0ca](https://github.com/mcurcio/skills/commit/6fcc0caee3ba172da6e5777b4324e26301f8eaa5))
+* **rules:** let this repo record the owner's own configuration ([4f9c3b6](https://github.com/mcurcio/skills/commit/4f9c3b62e73a43aba3d97889f743060f5e1189a8))
+
 ## [1.8.0](https://github.com/mcurcio/skills/compare/v1.7.0...v1.8.0) (2026-12-11)
 
 ### Features
