@@ -1,3 +1,12 @@
+## [1.10.0](https://github.com/mcurcio/skills/compare/v1.9.0...v1.10.0) (2026-12-22)
+
+### Features
+
+* **rules:** add the persistence skill for data-storage rules ([6e9703e](https://github.com/mcurcio/skills/commit/6e9703e7f3aa8fac7effc274429bd6268d64961b))
+* **rules:** keep general rules shared and repos specific ([7efb525](https://github.com/mcurcio/skills/commit/7efb5251ad231c8816078463c844110562d81b04))
+* **workflow:** add a project thread mode and free the startup texts ([30563bf](https://github.com/mcurcio/skills/commit/30563bf84e1a883092065edf7d227be882f836fa))
+* **workflow:** pick reviews by focus, with architecture always ([025d227](https://github.com/mcurcio/skills/commit/025d2274d97f570a56799a6ac3f3001def9eec47))
+
 ## [1.9.0](https://github.com/mcurcio/skills/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 ### Features
