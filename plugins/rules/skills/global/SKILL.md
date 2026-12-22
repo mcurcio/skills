@@ -52,8 +52,7 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   on code that is proposed". Code is evidence of constraints and the cost of change, not a
   template; argue for any choice to generalize what is there.
 
-Work that stores data also follows `rules:owner-design` §Every persisted record carries audit fields
-and `rules:owner-design` §Persistence lives behind repositories: read them first.
+Work that touches a database or designs how data is stored: load `rules:persistence` first.
 
 ## The owner's language
 - Anything for the owner is in plain language and the owner's terms: check what each named

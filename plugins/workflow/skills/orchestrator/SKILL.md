@@ -5,9 +5,8 @@ description: The owner's orchestrator policy for the main session (routing, work
 # Orchestrator policy (main session only)
 
 Rules live here, in each agent's definition, in `rules:global` and in two BINDING skills,
-`workflow:design-doc` and `workflow:implementation-workflow`; data-storage rules are in
-`rules:owner-design`, and the `rules:owner-*` skills give reasons. A session and its workflows
-keep the copy read at its start.
+`workflow:design-doc` and `workflow:implementation-workflow`; the `rules:owner-*` skills give
+reasons. A session and its workflows keep the copy read at its start.
 
 For multi-step engineering work; for Q&A, lookups or conversation, just answer. You plan,
 route, review and decide; subagents execute, except in a project thread.

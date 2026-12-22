@@ -263,10 +263,7 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Every persisted record carries audit fields
-- **Rule:** Who created it and when, and who last changed it and when, as its own columns written
-  by the persistence layer (next entry), never derived from other data (permissions, history,
-  logs). An append-only event table meets this through its rows (one event, its actor and time).
-  Owner, 2026-10-24.
+- **Rule:** `rules:persistence` §Every persisted record carries audit fields. Owner, 2026-10-24.
 - **Why:** Who made or changed a record cannot be rebuilt reliably afterwards from permissions,
   history or logs; it is cheap only when written with the record.
 - **Prior art:** Framework auditing, for example @CreatedBy, @CreatedDate, @LastModifiedBy and
@@ -280,12 +277,7 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### Persistence lives behind repositories
-- **Rule:** All database work sits in the infrastructure layer's repositories (one per aggregate,
-  behind an interface, built on an ORM, ODM or query-builder); the domain layer uses them, never
-  the database. Cross-cutting persistence concerns (soft delete, audit-field stamping, tenancy
-  filters) are applied once in that layer by an established library or the ORM's own feature
-  (global query filters, scopes, soft-delete plugins), never hand-written per query. Soft delete is
-  valid where it fits. Owner, 2026-10-24.
+- **Rule:** `rules:persistence` §Persistence lives behind repositories. Owner, 2026-10-24.
 - **Why:** Database work scattered through the domain cannot be changed in one place, and a
   cross-cutting concern written per query is forgotten in one of them.
 - **Prior art:** Repository, Data Mapper, Unit of Work (Fowler, PoEAA); Layered Architecture (Evans,
