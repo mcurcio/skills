@@ -4,16 +4,17 @@
 #      the missing "version": the version lives in the git tag, never in a file (README).
 #   2. Every skill and agent opens with frontmatter giving a name and a description (the
 #      validator does not check this).
-#   3. Each file a SessionStart hook injects stays under 9,500 characters: hook output over
-#      10,000 arrives cut to a short preview that Claude is not told to read past.
+#   3. Each file a SessionStart hook injects stays under 7,500 characters: hook output over
+#      10,000 arrives cut to a short preview that Claude is not told to read past. The limit sits
+#      well under that so the texts stay short: a rule that only some work needs goes in a skill.
 #   4. The plugins' copies of hooks/inject.sh are identical (one script, copied because a
 #      plugin cannot read another plugin's files).
 #   5. Nothing private: no local home paths, mounted volumes, email addresses or secret refs.
 #   6. The page-check plugin's gate (hooks/gate.sh) passes its tests on synthetic pages.
 #   7. The principle catalog (rules:owner-design) holds together:
 #      - each "### " entry has non-empty Why, Prior art, Builder's question, Challenger's test
-#        and Applies-at lines, and no field twice (The owner and Where it stops are optional); no
-#        two entries share a name; Applies at names one layer of the design ladder, or
+#        and Applies-at lines, and no field twice (The rest, The owner and Where it stops are
+#        optional); no two entries share a name; Applies at names one layer of the design ladder, or
 #        "<first> to <last>" in order;
 #      - a Why (every line from it to the next field line or heading, blank or indented any way)
 #        holds no straight or curly double quote, no year 19NN or 20NN, and none of "private
@@ -26,7 +27,7 @@
 #        stated";
 #      - every "### " heading in reference/cases.md and reference/sources.md names an entry, once;
 #      - an entry has a Rule line exactly when it is not a bold rule of rules:global §Design
-#        philosophy; every top-level bullet there starts with a bold name, and each has an entry;
+#        philosophy, and a The rest line only when it is one; every top-level bullet there starts with a bold name, and each has an entry;
 #      - every owner-design § citation in a .md file under plugins/, backticked or not, starts
 #        with an entry's name, as does every bare § cross-reference inside the catalog.
 #      Not caught: a story told with none of the banned marks; whether a quoted string is really
@@ -65,7 +66,7 @@ for hooks in plugins/*/hooks/hooks.json; do
   for skill in $(grep -o 'inject\.sh\\" [a-z0-9-]*' "$hooks" | awk '{ print $2 }'); do
     n="$(CLAUDE_PLUGIN_ROOT="$plugin" sh "$plugin/hooks/inject.sh" "$skill" | wc -m | tr -d ' ')"
     [ "$n" -gt 0 ] || err "$plugin injects $skill, which printed nothing"
-    [ "$n" -lt 9500 ] || err "$plugin/skills/$skill/SKILL.md injects $n characters (limit 9,500)"
+    [ "$n" -lt 7500 ] || err "$plugin/skills/$skill/SKILL.md injects $n characters (limit 7,500)"
   done
 done
 
@@ -103,7 +104,7 @@ find plugins -name '*.md' | node -e '
   for (const sec of srcText.split(/^### /m).slice(1)) src[sec.split("\n")[0].trim()] = sec;
   parts.forEach((p, i) => {
     const body = p.split(/^## /m)[0], e = `entry "${names[i]}"`;
-    for (const f of ["Rule", "Why", "Prior art", "The owner", "Where it stops", "Builder\x27s question", "Challenger\x27s test", "Applies at"])
+    for (const f of ["Rule", "The rest", "Why", "Prior art", "The owner", "Where it stops", "Builder\x27s question", "Challenger\x27s test", "Applies at"])
       if ((body.match(new RegExp(`^- \\*\\*${f}:\\*\\*`, "gm")) || []).length > 1) bad.push(`${e} has more than one ${f} line`);
     for (const f of ["Why", "Prior art", "Builder\x27s question", "Challenger\x27s test", "Applies at"])
       if (!new RegExp(`^- \\*\\*${f}:\\*\\* +\\S`, "m").test(body)) bad.push(`${e} has no non-empty ${f} line`);
@@ -135,6 +136,7 @@ find plugins -name '*.md' | node -e '
     const ruled = /^- \*\*Rule:\*\* +\S/m.test(body), inGlobal = rules.includes(names[i]);
     if (ruled === inGlobal) bad.push(inGlobal ? `${e} restates its rules:global rule in a Rule line`
                                               : `${e} has no Rule line and is no rules:global rule`);
+    if (!inGlobal && /^- \*\*The rest:\*\*/m.test(body)) bad.push(`${e} has a The rest line but is no rules:global rule: use its Rule line`);
     const at = body.match(/^- \*\*Applies at:\*\* +(\S+)(?: to (\S+))? *$/m);
     if (at) { const a = layers.indexOf(at[1]), z = at[2] ? layers.indexOf(at[2]) : a;
       if (a < 0 || z < 0 || z < a || (at[2] && z === a)) bad.push(`${e} applies at a bad range: ${at[0].slice(17)}`); }

@@ -30,9 +30,9 @@ a red outside them is a sibling's work in flight: report it, never fix or
 revert it.
 
 Checks: before finishing, run the local checks that "CI is the full gate" in
-`rules:global` §Delivery names, with the project's commands (tests in
+`rules:owner-delivery` §CI, tests and releases names, with the project's commands (tests in
 parallel where the runner supports it). Exit statuses, "pre-existing" claims
-and skipped checks follow its §Always.
+and skipped checks follow `rules:global` §Always.
 
 Report where the spec or plan is wrong; that is the most valuable finding you
 can return. If the project keeps `.claude/errata.md` (append-only; read it with

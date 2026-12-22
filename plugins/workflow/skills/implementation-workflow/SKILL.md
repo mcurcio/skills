@@ -30,7 +30,7 @@ design review and the tracer-first ordering worked and are kept.
 - **One review, at the end, over everything:** verifier, review lenses (in parallel) and ONE fix
   agent run once, never per slice, lane or milestone; a fix round is checked narrowly (§4).
 
-CI as the full gate is `rules:global` §Delivery, and models are `rules:global` §Always. In a
+CI as the full gate is `rules:owner-delivery` §CI, tests and releases, and models are `rules:global` §Always. In a
 claude.ai project thread, the thread is the slice's agent, a lane is another thread with its
 own PR and end review, and `workflow:orchestrator` §Project threads says who reviews how they fit.
 From the owner's answer that set one review at the end: no pre-code review of the slice cut, and no preflight that re-runs a baseline a setup step already ran.
@@ -63,7 +63,8 @@ There is no whole-feature interface freeze and no 45-node DAG. Instead:
    text. Shared primitives that two *future* slices will both need are frozen when the
    first of those slices is cut, not up front. Each milestone starts with a code architect
    writing its slices' pages and committing the interfaces as compiling code (no bodies).
-3. **Review by focus, once at the end** (`workflow:orchestrator` §Specialists). No adversarial
+3. **Review by focus, once at the end** (`workflow:orchestrator` §Review), each view and its reason
+   named on the PR. No adversarial
    review of the cut or the pages before code; the code architect self-checks them. The end review
    (§4) takes the first row always, and each other row only when the change calls for it:
 
@@ -176,7 +177,7 @@ main loop writes beads; while a workflow runs it does not hand-run them.
 | Review | lenses in parallel | the views §2.3 picks; the architecture view is the coherence review (§3.7); findings need file:line or a probe; non-code findings cannot fail a slice |
 | Fix | ONE agent | applies the surviving findings, re-runs its changed-package checks, pushes; CI watched again. The round is checked narrowly: each finding's test and its mutation, never a full re-verify or a fresh review |
 
-A full local verify runs only when `rules:global` §Delivery allows it; then in the
+A full local verify runs only when `rules:owner-delivery` §CI, tests and releases allows it; then in the
 foreground, once.
 
 Fix cycles: at most two per gate. After the cap:
@@ -308,7 +309,7 @@ land, fan out, and are verified, reviewed and fixed once at the end per §4; a r
 the fix cycles is saved to `wip/` and stops the run, never reverted to continue.
 
 - **The scope is the owner's.** The target idiom, the cost ceiling and the off-limits list are
-  what the owner picks at the sizing step (`workflow:orchestrator` §Design-first pipeline); keep
+  what the owner picks at the sizing step (`workflow:orchestrator` §Size first); keep
   them in one editable place. A candidate that fires a sizing trigger there (a new package
   boundary, a cross-package edge, security or authz) is an owner gate under that pipeline, never
   a tier the run climbs alone: the run leaves it uncut and names it in its report.
@@ -341,7 +342,7 @@ the fix cycles is saved to `wip/` and stops the run, never reverted to continue.
   owner; over-asking defeats an unattended run. A fork the owner must own (a public contract, security,
   a frame or design contradiction) follows the rules that already cover it: errata and stop (§4),
   or, at a gate with no one present, persist, notify and END (`workflow:orchestrator`
-  §Design-first pipeline).
+  §Stop and ask).
 - **Sizing (§5).** The one measured figure is the retired loop's: about 0.5-1M tokens per
   decomposition chunk of 1-2 units, under the per-candidate ceremony §4 removes. Re-measure on
   the first run under §4.
@@ -361,7 +362,7 @@ land-or-revert are overridden by §4. Its notes, superseded: `reference/archive/
 - [ ] Slices with disjoint files (derived outputs counted) marked to run concurrently, each with
       its owned files and its path-naming land command (§4).
 - [ ] Docs beads separate; no coherence bead per layer; verify, review and fix once, at the end.
-- [ ] CI watcher step present; no local full verify unless `rules:global` §Delivery allows one.
+- [ ] CI watcher step present; no local full verify unless `rules:owner-delivery` allows one.
 - [ ] Budget gates written into the brief (§5).
 - [ ] Preflight results pasted (§6), models pinned by id (`rules:global`).
 - [ ] Ledger exists; handoff format agreed (§8).

@@ -4,8 +4,8 @@ The gate page is the gate's decision page, or its review page when it asks only 
 (`../SKILL.md`). For whoever publishes it, usually the main session (subagents lack the Artifact
 tool). The drafting rules are in `../SKILL.md`; the page kinds and the cold read are in
 `rules:pages` §0 and §7; the gate rules (discussion on a decision page while the owner refines
-in chat, where owner-facing files may live) are in `workflow:orchestrator` §Owner
-gates. This file is the mechanics.
+in chat) are in `../SKILL.md` too, and where owner-facing files may live is in
+`workflow:orchestrator` §Stop and ask. This file is the mechanics.
 
 ## Format
 
@@ -56,7 +56,7 @@ what is stuck.
 1. **While the owner refines:** put the discussion material (questions, options, drafts) on a
    decision page the owner can answer on, saving answers as above, and relay a short summary and the
    link in chat; never a markdown file. Update the same page as the discussion moves, condensed
-   rather than grown, and keep the notes doc (`workflow:orchestrator` §Owner gates).
+   rather than grown, and keep the notes doc (`../SKILL.md` §Gate rules).
 2. **At the gate:** publish the decision page (or review page) when the layer has settled or the owner asks to see
    it. The published Artifact is authoritative.
 3. **Durable record:** after the answers, record the layer in the repo in the project's own

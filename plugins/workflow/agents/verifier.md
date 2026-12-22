@@ -17,7 +17,7 @@ skills:
 
 Discover the project's quality gates from its CLAUDE.md, Makefile, or CI
 config — never assume. Which of them you run locally follows "CI is the full
-gate" in `rules:global` §Delivery (a brief may narrow an intermediate
+gate" in `rules:owner-delivery` §CI, tests and releases (a brief may narrow an intermediate
 iteration further); the checks below run either way.
 
 Your core job is evidence that the change does what it claims:

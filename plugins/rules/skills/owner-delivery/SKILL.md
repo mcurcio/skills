@@ -1,14 +1,26 @@
 ---
 name: owner-delivery
-description: Why the owner wants work tested, landed and shipped the way the owner's rules say. Reasons and incidents behind the delivery rules in the `rules:global` rules and the agent bodies - CI as the gate, one review at the end, fan-out on disjoint files, evidence over status, tests that prove behaviour, fast tests, unpiped exit codes, undoing edits safely, honest "pre-existing" and NOT RUN claims, landing by PR, watching PRs, releases from the automated flow, pinned runtimes, run estimates, deploy discipline. Use when implementing, verifying, deploying, triaging a red, or deciding what proves a change works.
+description: How the owner wants work tested, landed and shipped, and why. The full rules on CI, tests and releases, and the reasons and incidents behind them - CI as the gate, one review at the end, fan-out on disjoint files, evidence over status, tests that prove behaviour, fast tests, unpiped exit codes, undoing edits safely, honest "pre-existing" and NOT RUN claims, landing by PR, watching PRs, releases from the automated flow, pinned runtimes, run estimates, deploy discipline. Use when writing tests, implementing, verifying, setting up CI or a release, deploying, triaging a red, or deciding what proves a change works.
 ---
 
 # How the owner wants work shipped
 
-The rules are in `rules:global` §Delivery and §Always, your agent body, and for the main
-session the `workflow:orchestrator` policy §Verification and PRs and the delivery rules in
-`workflow:implementation-workflow`. This file gives the reasons and the
-craft; where it seems to differ from a rule, the rule wins.
+The rules every session needs are in `rules:global` §Delivery and §Always; the rest are below. Your
+agent body, and for the main session `workflow:orchestrator` and the delivery rules in
+`workflow:implementation-workflow`, add their own. After the rules, this file gives the reasons and
+the craft; where a reason seems to differ from a rule, the rule wins.
+
+## CI, tests and releases
+
+- **CI is the full gate** (the rule is in `rules:global` §Delivery; owner, 2026-10-08). Its
+  exceptions: run the full gate locally only when CI cannot (spending limit, quota). Mutation probes and tiers the repo says CI skips stay
+  local; without such CI, verifiers run every gate the repo lists.
+- **Tests prove behaviour** through the real artifact, not its structure; verification checks a
+  capability, not a status that can stay green while the capability is dead. Keep tests and each CI
+  leg fast: a slow tier is a cost to argue for, not a default.
+- **Releases come only from the repo's automated flow after merge**, with no pre-merge release path.
+  That flow is semantic-release, never release-please (owner, 2026-11-01, quoted below); Lerna only
+  where a monorepo versions packages independently.
 
 ## Evidence, not status
 
@@ -62,6 +74,8 @@ craft; where it seems to differ from a rule, the rule wins.
   after PRs are merged. Other repos already follow that precedent"): merging the work is the
   release, with no second PR to merge.
   How: the `releases:semantic-release` skill.
+- **Learnings become skills.** The owner, 2026-10-09 (a private project): "I want to start making a
+  (global) habit of recording learnings as skills".
 - **The implementer lands its own slice.** A separate commit agent costs about 60k tokens of
   context for one `git commit`; one run spent 19% of its tokens on nine of them.
 - **Green work is never reverted over paperwork.** A 14-hour run landed 2 of 64 beads, partly
