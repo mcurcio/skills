@@ -19,10 +19,21 @@ many packages, so no vocabulary bead could ever be green alone; every bead paid 
 two verified beads were reverted over paperwork. The design gate, the adversarial
 design review and the tracer-first ordering worked and are kept.
 
-The owner's answers this skill applies live in the always-loaded files and bind over anything
-older here: few large slices, fan-out on disjoint files and one review at the end
-(`workflow:orchestrator` §Workflows), CI as the full gate (`rules:global` §Delivery), and models
-(`rules:global` §Always). Also from the batch-review answer: no pre-code review of the
+**The owner's delivery rules (BINDING)** live here and bind over anything older in this skill:
+
+- **Few large slices:** one agent per slice implements, runs its checks, commits and pushes. A
+  milestone starts with a code architect committing its interfaces as compiling code.
+- **Fan out** (this and the next: owner, 2026-10-09, "keep the newer rules"): lanes in disjoint
+  packages run concurrently (worktree isolation), landing on the one PR branch; inside a lane,
+  after the tracer, slices with disjoint files run concurrently in its checkout. Serial only on
+  real dependencies.
+- **One review, at the end, over everything:** verifier, review lenses (in parallel) and ONE fix
+  agent run once, never per slice, lane or milestone; a fix round is checked narrowly (§4).
+
+CI as the full gate is `rules:global` §Delivery, and models are `rules:global` §Always. In a
+claude.ai project thread, the thread is the slice's agent, a lane is another thread, and
+`workflow:orchestrator` §Project threads says who runs the end review. From the owner's answer that
+set one review at the end: no pre-code review of the
 slice cut, and no preflight that re-runs a baseline a setup step already ran.
 
 ## 1. What stays from the design phase (unchanged, binding)
@@ -101,7 +112,7 @@ observable behaviour (a route that answers end to end, the tracer, a UI surface)
 
 ## 4. The land loop (attended or unattended)
 
-**Fan-out** (the rule: `workflow:orchestrator` §Workflows). Lanes in disjoint packages each
+**Fan-out** (the rule: the owner's delivery rules, above §1). Lanes in disjoint packages each
 run in their own worktree, with their own preflight (§6), and land on the one PR branch. Inside a
 lane, the tracer slice lands first; after it, slices whose file sets are disjoint run
 concurrently in the lane's checkout, and a slice that depends on another waits for it. Each
@@ -209,6 +220,8 @@ the run brief. Do it once; a setup step that already ran a check counts.
 
 ## 7. State on disk, always
 
+- On a temporary machine (a cloud session), "on disk" means committed and pushed, the handoff
+  included; on a public repo, nothing private goes in it (`rules:open-source`).
 - Ledger (bead, outcome, sha) and `COHERENCE-BASE` markers, committed.
 - `.claude/errata.md` append-only (read with `grep -a`; it may hold NUL bytes).
 - Every failed or interrupted attempt as a pushed `wip/<bead>` branch — never only a
@@ -266,7 +279,8 @@ Point the bead notes and memory at the handoff.
 - **No backticks inside backtick-delimited prompt literals.** Validate with
   `cp script.js /tmp/x.mjs && node --check /tmp/x.mjs`; the only expected error is
   "Illegal return statement".
-- **Why resuming breaks on edits** (the rule is `workflow:orchestrator` §Workflows). Editing
+- **Never resume an edited or parallel workflow expecting cache hits:** write a fresh script for
+  the remaining work, landed beads filtered out. Editing
   a prompt builder shared by every bead, or a parallel workflow (its interleaved agent order
   breaks the cache's longest unchanged prefix), re-runs finished steps live: one resume re-ran
   four landed beads (~75 min), another re-committed finished work.

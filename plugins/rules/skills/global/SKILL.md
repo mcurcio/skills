@@ -28,12 +28,11 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   definition of it (one state machine, one contract), never a flow per component.
 - **Trace every invariant to the owner before encoding it.** A rule in a requirements doc with no owner quote is an assumption: verify it before a design rests on it or code enforces it (owner, 2026-10-23).
 - **DRY and SOLID.** The owner: "I value DRY and SOLID much more than YAGNI" (a private repo,
-  2026-07-15); "DRY and SOLID are always important" (2026-10-08).
-  Single-responsibility modules behind interfaces, and one authoritative home for each rule,
-  value or policy, in code and docs alike. YAGNI may remove unused features and speculative
-  surface; it never justifies duplicated logic, a merged responsibility, or failing a
-  well-factored module because it has one consumer today. Values that must vary independently
-  are not duplicates.
+  2026-07-15); "DRY and SOLID are always important" (2026-10-08). Single-responsibility modules
+  behind interfaces, and one authoritative home for each rule, value or policy, in code and docs.
+  YAGNI may remove unused features and speculative surface; it never justifies duplicated logic, a
+  merged responsibility, or failing a well-factored module for having one consumer. Values that
+  must vary independently are not duplicates.
 - **Prior art first.** Name the established pattern, mature tool or framework idiom (from its
   official docs) before designing a mechanism, and justify any bespoke one against it. A repo doc
   calling a non-idiomatic pattern "necessary" is a claim to test, not proof.
@@ -42,30 +41,22 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   to save lines.
 - **One source of truth per piece of state.** A cache (memory or disk) never wins over its
   source; correctness and health hold with the cache empty.
-- **Every persisted record carries audit fields:** who created it and when, and who last changed
-  it and when, as its own columns written by the persistence layer (next rule), never
-  derived from other data (permissions, history, logs). An append-only event table meets this
-  through its rows (one event, its actor and time). Owner, 2026-10-24.
-- **Persistence lives behind repositories.** All database work sits in the infrastructure
-  layer's repositories (one per aggregate, behind an interface, built on an ORM, ODM or
-  query-builder); the domain layer uses them, never the database.
-  Cross-cutting persistence concerns (soft delete, audit-field stamping, tenancy filters) are
-  applied once in that layer by an established library or the ORM's own feature (global
-  query filters, scopes, soft-delete plugins), never hand-written per query. Soft delete is valid where it fits. Owner, 2026-10-24 (quoted in `rules:owner-design`).
 - **State costs, don't sell:** say what a design gives up, leaves uncovered and defers.
-- **Goal-oriented** (owner, 2026-11-12, guidance: "'goal oriented' is a good rubric for any
-  workflow process to consider"): every plan, design or review names the step delivering each
-  stated end goal; an unowned goal is a finding.
+- **Goal-oriented** (owner, 2026-11-12, guidance): every plan, design or review names the step
+  delivering each stated end goal; an unowned goal is a finding.
 - **The spec is the source of truth.** Code that disagrees has a bug, unless the work proved the
   spec wrong; report that as a finding, never diverge silently.
 - **No backwards compatibility** unless the owner asks (ask if others use it in production): no default-to-old flags or dual paths. The PR is the gate; `git revert` is the undo.
 - **The Architects rule** (owner, 2026-10-08): "architects can have the full code, but
   their job is to bias towards best practices and design patterns and they should NOT over-index
-  on code that is proposed". Read the code for its constraints and the cost of change; it is
-  evidence, not a template; argue for any choice to generalize what is there.
+  on code that is proposed". Code is evidence of constraints and the cost of change, not a
+  template; argue for any choice to generalize what is there.
+
+Work that stores data also follows `rules:owner-design` §Every persisted record carries audit fields
+and `rules:owner-design` §Persistence lives behind repositories: read them first.
 
 ## The owner's language
-- Anything for the owner is plain language in the owner's terms: check what each named
+- Anything for the owner is in plain language and the owner's terms: check what each named
   artifact is before naming it, and translate jargon and acronyms.
 - Every noun is a defined project term or sits in a new-terms table (definition, why needed, which
   existing term it could be). Keep existing names; integration concepts stay at the consumer
@@ -93,11 +84,10 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
   merge: never hand-tag, hand-edit a version or add a pre-merge release path. That flow is
   semantic-release, never release-please (owner, 2026-11-01, quoted in `rules:owner-delivery`);
   Lerna only where a monorepo versions packages independently.
-- **CI is the full gate** where the repo's CI config runs its full suite on every PR: locally run
-  the changed packages' tests, typecheck and lint, and let CI judge the pushed branch; run the
-  full gate locally only when CI cannot (spending limit, quota). Mutation probes and tiers the
+- **CI is the full gate** where it runs the repo's full suite on every PR (owner, 2026-10-08,
+  quoted in `rules:owner-delivery`): locally run the changed packages' tests, typecheck and lint,
+  and run the full gate only when CI cannot (spending limit, quota). Mutation probes and tiers the
   repo says CI skips stay local; without such CI, verifiers run every gate the repo lists.
-  Owner, 2026-10-08 (quoted in `rules:owner-delivery`).
 - Tests prove behaviour through the real artifact, not its structure; verification checks a
   capability, not a status that can stay green while the capability is dead. Keep tests and each
   CI leg fast: a slow tier is a cost to argue for, not a default.
@@ -106,10 +96,13 @@ the owner, this file wins (undated rules here: 2026-10-08). Report any contradic
 ## Always
 - Report where the spec, plan or brief is wrong.
 - **Record learnings as skills.** Owner, 2026-10-09 (a private project): "I want to start making a
-  (global) habit of recording learnings as skills". How to operate a system you just learned
-  goes in a skill: the repo's `.claude/skills/` for its own systems, your user-level skills
-  folder when it holds across projects. Update an existing skill over adding a near-duplicate.
-  Facts about the owner or a project's state stay in memory files.
+  (global) habit of recording learnings as skills". How to operate a system you just learned goes
+  in the repo's `.claude/skills/` for its own systems, your user-level skills folder when it holds
+  across projects. Update an existing skill over adding a near-duplicate. Facts about the owner or
+  a project's state go in memory.
+- **A cloud machine is temporary:** its user-level folders and unpushed files are lost. There, the
+  main session proposes a cross-project skill for the owner to save, or opens a PR to the repo that
+  publishes these rules; facts go in the claude.ai project's memory, or to the owner if it has none.
 - Secrets come from the project's secret store at runtime. Never put a real one in
   source, fixtures, logs or evidence, and never type one into a UI field: hand that to the user.
 - A failure called "pre-existing" needs its stack trace, a check that the failing path runs

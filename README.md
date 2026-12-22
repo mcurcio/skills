@@ -152,9 +152,11 @@ at the end. Ponytail flags an interface with one implementation as unnecessary, 
 
 ## Contributing
 
-- Change a rule in exactly one place. A rule lives in `rules:global` or `workflow:orchestrator`,
-  or, for one role, in that agent's body; the reasons for it live in an `owner-*` skill; a rule
-  for one project stays in that project. A design principle has one entry in `rules:owner-design`:
+- Change a rule in exactly one place. A rule every session needs lives in `rules:global` or
+  `workflow:orchestrator`; one that only some work needs lives in the skill that work loads (the
+  delivery rules in `workflow:implementation-workflow`, the data-storage rules in
+  `rules:owner-design`), and a rule for one role in that agent's body. The reasons live in an
+  `owner-*` skill; a rule for one project stays in that project. A design principle has one entry in `rules:owner-design`:
   agents cite the entry, and `scripts/check.sh` checks that every citation names an entry.
 - Name a skill or agent in another plugin by its scoped name (`rules:owner-delivery`), and a
   file in the same plugin by `${CLAUDE_PLUGIN_ROOT}/...`, never by a path on your machine.
