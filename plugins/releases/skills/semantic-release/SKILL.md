@@ -6,8 +6,8 @@ description: Load before setting up, changing, migrating or debugging how a repo
 # Releases: semantic-release on merge
 
 The rule (semantic-release on merge, never release-please, and when Lerna is allowed) is in
-`rules:global` §Delivery, and the owner's words for it
-(2026-11-01) are in `rules:owner-delivery`; this page is how to build and run it.
+`rules:owner-delivery`, with the owner's words for it
+(2026-11-01); this page is how to build and run it.
 
 Precedents: **knobly** (`.github/workflows/ci.yml` job `release`, `.releaserc.json`, root
 `package.json`, `.github/release-build.sh`) is the reference single-version setup.

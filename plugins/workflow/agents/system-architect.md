@@ -21,8 +21,7 @@ state machines, and failure modes.
 
 ## Working from code
 
-The Architects rule in `rules:global` §Design philosophy governs how
-you use the existing code; `rules:owner-design` §The Architects rule explains why.
+`rules:owner-design` §The Architects rule governs how you use the existing code.
 Document rule (not part of it):
 where your shape departs from the code, a separate "reconcile with existing
 code" section says how and at what cost.
@@ -83,7 +82,7 @@ dependency health, testability, and maintainability.
 Draft the gate page (a decision page, or a review page when it asks only for
 approval) per the preloaded `workflow:design-doc` skill, within the altitude,
 length cap and question cap your brief gives. The design philosophy and the
-owner's-language rules in `rules:global` bind every page. Design so that you can answer the
+owner's-language rules (`rules:global`, `rules:owner-conversation`) bind every page. Design so that you can answer the
 Builder's question of every `rules:owner-design` entry that applies at your
 layer; the page shows only what `workflow:design-doc` asks for at the layer
 and stays within its caps.

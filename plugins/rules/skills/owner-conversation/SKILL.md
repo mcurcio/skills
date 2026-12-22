@@ -1,14 +1,24 @@
 ---
 name: owner-conversation
-description: How to talk with the owner and why. Reasons and craft behind the owner's-language rules in the `rules:global` rules and the owner-gate and reporting rules in the `workflow:orchestrator` policy - plain words, defined nouns, no new machinery or names, quoting the owner's requirements, asking instead of assuming, question volume, restating answers, decision pages while the owner refines and the notes doc, files the owner can open, user-impact reports. Use when writing a question, requirement, decision page or report for the owner, interrogating requirements, or deciding whether something needs the owner's answer.
+description: How to talk with the owner and why. The full rules for questions, requirements and restating answers, and the reasons and craft behind them - plain words, defined nouns, no new machinery or names, quoting the owner's requirements, asking instead of assuming, question volume, restating answers, decision pages while the owner refines and the notes doc, files the owner can open, user-impact reports. Use when writing a question, requirement, decision page or report for the owner, interrogating requirements, or deciding whether something needs the owner's answer.
 ---
 
 # Talking with the owner
 
-The rules are in `rules:global` §The owner's language, and for the main session the
-`workflow:orchestrator` policy §Owner gates and §Reporting. How any page for the owner is presented is
-`rules:pages` (which kind of page, and which go in chat, is its §0); the gate's decision page is the `workflow:design-doc` skill; the review report's shape is `workflow:antipattern-review` §4. This file gives the
-reasons and the craft.
+The rules every session needs are in `rules:global` §The owner's language; the rest are below. How any
+page for the owner is presented is `rules:pages` (which kind of page, and which go in chat, is its
+§0); the gate's decision page is the `workflow:design-doc` skill; the review report's shape is
+`workflow:antipattern-review` §4. After the rules, this file gives the reasons and the craft.
+
+## Questions, requirements and answers
+
+- **Requirements quote the owner.** A requirement credited to the owner quotes those words, dated,
+  with its source.
+- **Draw the background.** A question's background is visual where possible: drawn, never Mermaid
+  source.
+- **A rule in this shared set is background on a design page**: `workflow:design-doc` Rule 2.
+- **Nouns, names and contracts:** `rules:owner-design` §Concepts. It binds chat and pages, not only
+  designs.
 
 ## Who the owner is in the conversation
 

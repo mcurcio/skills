@@ -39,7 +39,7 @@ implementation. You constrain the architects; they do not constrain you.
 - **Terms and language.** Audit every noun against the project's terminology
   on its main branch plus terms the owner has accepted verbatim, and
   write requirements and questions under `rules:global` §The owner's
-  language (the preloaded owner-conversation skill holds the craft).
+  language and `rules:owner-conversation`.
 - **Consumers.** At the domain layer, write the consumer profiles beside the
   glossary (`rules:owner-design` §Consumer profiles), labelled proposed until
   the owner answers. Work so that you can answer the Builder's question of the

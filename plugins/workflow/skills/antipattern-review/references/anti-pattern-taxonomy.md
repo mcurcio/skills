@@ -199,7 +199,7 @@ envelope.
 knobs only ever set one way; backwards-compat shims that default to old behavior (this user
 wants the new behavior to *be* the behavior).
 
-**Not this class** (DRY and SOLID, `rules:global`): an interface with one
+**Not this class** (`rules:owner-design` §DRY and SOLID): an interface with one
 implementation at a module boundary, or a single-responsibility module with one consumer today.
 
 **Hunt.** Enum arms / switch cases nothing constructs; "Phase 2" stubs with an unreachable

@@ -26,7 +26,8 @@ existing feature."
   finding that cites no entry is valid: label it "proposed principle"; it goes to the owner as a
   question.
 - **Where each rule lives.** An entry named for a bold rule in `rules:global` §Design philosophy
-  has no Rule line: the rule is there, and every reader here has global loaded. Every other entry
+  has no Rule line: global holds the rule in one line, which every reader has loaded, and the
+  entry's **The rest** line, where there is one, adds to it and binds too. Every other entry
   has a **Rule** line with the rule and its source: an owner's dated quote, the owner's review
   vocabulary or review lenses, or *Proposed*, an entry new with the catalog (2026-12-10) that the
   owner has not yet confirmed.
@@ -43,7 +44,7 @@ existing feature."
   entry is the catalog's mapping, proposed until the owner confirms it. Where a source and the
   owner's rule differ, the rule wins.
 - **An entry with no Where it stops has no stated limit** beyond its rule's own text in
-  `rules:global` or its Rule line. A case the rule seems not to fit is a question for the owner, never a licence.
+  `rules:global`, its The rest line or its Rule line. A case the rule seems not to fit is a question for the owner, never a licence.
 - **Applies at** is one range of the design ladder, whose layers in order are domain, system,
   service, module, interfaces, implementation (`workflow:design-doc` Rule 1): from the first
   layer where the Challenger's test can run to the last.
@@ -64,6 +65,7 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Make the failure class impossible
+- **The rest:** A convention someone must remember is not a fix.
 - **Why:** A patched instance leaves its siblings to fail later, and a fix every call site must
   remember is a convention, not a guarantee.
 - **Prior art:** Make illegal states unrepresentable (Minsky, "Effective ML Revisited"); Parse,
@@ -92,6 +94,7 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### Depend on abstractions across boundaries
+- **The rest:** Never on a concrete class. Effects live in adapters at the edges.
 - **Why:** Logic that reaches a concrete class or does I/O is hard to test or replace alone. A
   **seam** is where a boundary is crossed or behaviour varies; the number of implementations is not
   the test.
@@ -138,18 +141,21 @@ existing feature."
 - **Applies at:** module to implementation
 
 ### DRY and SOLID
+- **The rest:** YAGNI may remove unused features and speculative surface; it never justifies duplicated
+  logic, a merged responsibility, or failing a well-factored module for having one consumer. Values
+  that must vary independently are not duplicates. Owner, 2026-10-08: "DRY and SOLID are always
+  important".
 - **Why:** A rule with two homes gets changed in one and not the other; a module with two
   responsibilities changes for two reasons and breaks one each time. **Rule of two:** a value at one
-  site lives there; at two or more sites it gets a name and a home. Values that must vary
-  independently are not duplicates (`rules:global`), and reuse never means coupling independent
+  site lives there; at two or more sites it gets a name and a home. Reuse never means coupling independent
   modules or sharing mutable state.
 - **Prior art:** DRY (Hunt and Thomas, The Pragmatic Programmer); the Single Responsibility
   Principle (Martin, "The Principles of OOD"); against the smells Duplicated Code and Divergent
   Change (Fowler, Refactoring, ch. 3); Beck Design Rules, where no duplication ranks above fewest
   elements (Fowler, bliki). The owner's rule wins over Yagni (Fowler, bliki) wherever Yagni would
   excuse duplication or a merged responsibility.
-- **The owner:** "I value DRY and SOLID much more than YAGNI. Good design means modular components
-  that Do One Thing Well."; "everything is simpler when code is properly compartmentalized." (a
+- **The owner:** 2026-07-15: "I value DRY and SOLID much more than YAGNI. Good design means modular
+  components that Do One Thing Well."; "everything is simpler when code is properly compartmentalized." (a
   private project)
 - **Builder's question:** What is each part's one responsibility, and the one home of each rule,
   value and policy, in docs and code?
@@ -198,6 +204,8 @@ existing feature."
 ## Domain and state
 
 ### Coordinate by events, never timers
+- **The rest:** Anything that stands in for an event this way is a race. Owner, 2026-10-24: "It's all
+  event driven".
 - **Why:** A timer guesses when another part has finished; when the guess is wrong the two parts
   race. An event is the fact itself.
 - **Prior art:** Event Notification (Fowler, "What do you mean by 'Event-Driven'?");
@@ -211,6 +219,8 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### One concept, one domain
+- **The rest:** For example, never health from readiness. Each domain has its own judge. Owner,
+  2026-10-24.
 - **Why:** A signal answers the question it was built for; read as the answer to another
   question, it is wrong whenever the two differ (ready is not healthy).
 - **Prior art:** Bounded Context (Evans, Domain-Driven Design Reference; Fowler, bliki); liveness
@@ -222,6 +232,8 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### A shared domain has one model
+- **The rest:** Every participant in one process runs one shared definition of it: one state machine,
+  one contract.
 - **Why:** Two definitions of one process drift apart, and every difference is a bug where the
   participants meet.
 - **Prior art:** Ubiquitous Language and Shared Kernel (Evans, Domain-Driven Design Reference);
@@ -241,6 +253,8 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Trace every invariant to the owner before encoding it
+- **The rest:** This holds for a rule in a requirements doc too: verify it before a design rests on it
+  or code enforces it. Owner, 2026-10-23.
 - **Why:** An invariant with no owner sentence behind it is an assumption that may be wrong. It
   still costs machinery to enforce, and the machinery outlives the memory of who wanted it.
 - **Prior art:** Requirements Prerequisite (McConnell, Code Complete 2, ch. 3)
@@ -253,6 +267,8 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### One source of truth per piece of state
+- **The rest:** That holds for a cache in memory or on disk; correctness and health hold with the cache
+  empty.
 - **Why:** Two places that hold one fact will at some point disagree, so one of them must win. A
   cache is allowed; it never wins over its source. Authority held in memory also blocks running two
   copies of a service.
@@ -292,7 +308,11 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### Concepts
-- **Rule:** `rules:global` §The owner's language; `rules:owner-conversation` holds its reasons.
+- **Rule:** Every noun is a defined project term or sits in a new-terms table (definition, why
+  needed, which existing term it could be). Keep existing names; integration concepts stay at the
+  consumer edge; map a new owner word to an existing term out loud and ask to confirm. No new
+  infrastructure where an existing transport carries it; contracts are plain named methods, one per
+  question, never a generic `apply(change)`. `rules:owner-conversation` holds its reasons.
 - **Why:** A reader who meets two names for one thing assumes two things, and an undefined noun
   makes every reader guess.
 - **Prior art:** Ubiquitous Language and Intention-Revealing Interfaces (Evans, Domain-Driven Design
@@ -306,6 +326,8 @@ existing feature."
 ## Choosing and sizing
 
 ### Prior art first
+- **The rest:** A framework idiom counts, taken from its official docs. A repo doc calling a
+  non-idiomatic pattern "necessary" is a claim to test, not proof.
 - **Why:** An established pattern carries years of found failure modes; a bespoke mechanism meets
   them one review round at a time. Custom code is justified with measurements against the
   established answer.
@@ -324,6 +346,8 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Right-size
+- **The rest:** Justify every addition to that smallest design. Unrequested machinery is deleted, not
+  hardened.
 - **Why:** Every mechanism is surface to review, test and maintain, and a review attacks whatever
   exists, so defending a large design breeds more of it. Rank additions by value per unit of new
   surface. Cut dead, duplicated or reinvented code; keep construction-time guarantees, well-factored
@@ -348,6 +372,7 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Goal-oriented
+- **The rest:** An unowned goal is a finding. Owner, 2026-11-12 (guidance).
 - **Why:** A plan can agree with itself and still miss the point; only a check against the stated
   goals finds a goal no step delivers.
 - **Prior art:** Impact Mapping, where each deliverable traces through an impact to a goal (Adzic)
@@ -368,6 +393,7 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### No backwards compatibility
+- **The rest:** No default-to-old flags or dual paths. The PR is the gate; `git revert` is the undo.
 - **Why:** A flag that defaults to the old behaviour makes the new behaviour opt-in, and a dual path
   doubles what must be tested and kept. While the owner is the only consumer, breakage that surfaces
   in callers and tests is correct: update them. A real ordering consequence goes to the owner as a
@@ -385,6 +411,9 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### The Architects rule
+- **The rest:** Owner, 2026-10-08: "architects can have the full code, but their job is to bias
+  towards best practices and design patterns and they should NOT over-index on code that is
+  proposed". Argue for any choice to generalize what is there.
 - **Why:** A design drawn from the existing code inherits its flaws and calls them constraints; the
   code shows what a change costs, not what is right. Establish ground truth before modelling: a
   design that guesses before it knows builds on the guess.

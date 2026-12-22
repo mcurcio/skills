@@ -11,8 +11,8 @@ every other agent or person who reads the files, works to the same rules, kept i
 
 | Plugin | What it holds | Who enables it |
 |---|---|---|
-| `rules` | `global`: the engineering rules (design philosophy, the owner's language, delivery, always-on habits), injected into every session by a SessionStart hook. `owner-design`: the design principle catalog, one entry per principle with its reason, named prior art and, where there are any, the owner's words, the question a designer answers and the test a reviewer runs. `owner-delivery`, `owner-conversation`: the reasons and worked examples behind the other rules. `pages`: how every page or report for the owner is presented. `persistence`: how data is stored (audit fields, repositories), loaded for database work. `open-source`: how a public repo is built as a standalone, reusable project. Requires `impeccable` | every project that opts in |
-| `workflow` | `orchestrator`: the main session's policy (routing, workflows, owner gates, review), injected by a SessionStart hook. The agents `code-architect`, `system-architect`, `requirements`, `design-reviewer`, `implementer`, `verifier`, `deployer`, `general-purpose`. The skills `design-doc`, `implementation-workflow`, `antipattern-review`. Needs `rules` | every project, with `rules` |
+| `rules` | `global`: the rules that hold in every session (design philosophy in a line each, plain language, delivery, always-on habits) and a table of which skill to load for the rest, injected by a SessionStart hook. `owner-design`: the design principle catalog, one entry per principle with its reason, named prior art and, where there are any, the owner's words, the question a designer answers and the test a reviewer runs. `owner-delivery`, `owner-conversation`: the rest of the rules on shipping work and on talking with the owner, with the reasons and worked examples. `pages`: how every page or report for the owner is presented. `persistence`: how data is stored (audit fields, repositories), loaded for database work. `open-source`: how a public repo is built as a standalone, reusable project. Requires `impeccable` | every project that opts in |
+| `workflow` | `orchestrator`: the main session's policy (project threads, routing, review, when to stop) and a table of which skill to load for the rest, injected by a SessionStart hook. The agents `code-architect`, `system-architect`, `requirements`, `design-reviewer`, `implementer`, `verifier`, `deployer`, `general-purpose`. The skills `delegation`, `design-pipeline`, `design-doc`, `implementation-workflow`, `antipattern-review`. Needs `rules` | every project, with `rules` |
 | `releases` | `semantic-release`: releases cut automatically on merge, notes in `CHANGELOG.md`, the version in the git tag only | projects that release |
 | `toolkit` | `grammar-soundness` (proving a grammar unambiguous, checking parsers against it) and `chrome-ui-testing` (test-driving a web UI in Chrome) | anyone who wants them |
 | `page-check` | Hooks that check every page the Artifact tool publishes before it ships (see [Checking pages before they ship](#checking-pages-before-they-ship)) | installs that want it; off unless installed |
@@ -56,7 +56,7 @@ main-session process and agents too (the maintainer's choice, 2026-11-01). `work
 Add a pointer to the project's `AGENTS.md` for other agents and for people:
 
 > This project follows its maintainer's shared engineering rules: https://github.com/mcurcio/skills
-> (`plugins/rules/skills/global/SKILL.md`, with the reasons in the `owner-*` skills beside it). Claude
+> (`plugins/rules/skills/global/SKILL.md`, with the rest of the rules and their reasons in the skills it names). Claude
 > Code loads them through `.claude/settings.json`; other agents and people read them there. A rule here
 > that quotes the maintainer overrides them for this project.
 
@@ -152,11 +152,13 @@ at the end. Ponytail flags an interface with one implementation as unnecessary, 
 
 ## Contributing
 
-- Change a rule in exactly one place. A rule every session needs lives in `rules:global` or
-  `workflow:orchestrator`; one that only some work needs lives in the skill that work loads (the
-  delivery rules in `workflow:implementation-workflow`, the data-storage rules in
-  `rules:persistence`), and a rule for one role in that agent's body. The reasons live in an
-  `owner-*` skill; a rule for one project stays in that project. A design principle has one entry in `rules:owner-design`:
+- Change a rule in exactly one place. A rule lives in the injected `rules:global` or
+  `workflow:orchestrator` only when it shapes every session, or when breaking it does damage before
+  Claude would think to look it up. A rule with a clear moment to load it lives in the skill for
+  that moment (delegating: `workflow:delegation`; storing data: `rules:persistence`), which the
+  injected file's table names, and a rule for one role in that agent's body. The reasons live in an
+  `owner-*` skill, beside the rest of the rules they explain; a rule for one project stays in that project. A design principle has one line in
+  `rules:global` and one entry in `rules:owner-design`, whose The rest line adds what the one line leaves out:
   agents cite the entry, and `scripts/check.sh` checks that every citation names an entry.
 - Name a skill or agent in another plugin by its scoped name (`rules:owner-delivery`), and a
   file in the same plugin by `${CLAUDE_PLUGIN_ROOT}/...`, never by a path on your machine.

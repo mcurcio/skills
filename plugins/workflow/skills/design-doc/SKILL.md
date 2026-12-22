@@ -49,7 +49,7 @@ will be used, because design patterns are encouraged". So every gate page, at ev
 - **Patterns:** each design pattern the proposal uses, named, linked to its canonical source
   (the pattern's reference, or the framework's own docs) and placed where it is used; any
   departure from the established pattern for this problem, with the reason
-  (`rules:global` §Design philosophy, prior art first).
+  (`rules:owner-design` §Prior art first).
 
 **A gate is frame-level (owner, 2026-09-25).** It holds the requirements, one component picture
 with responsibilities, the 1-3 key flows, and a hierarchical bead outline (epic → logical
@@ -165,8 +165,8 @@ Keep two kinds of statement apart, visibly and in every agent brief:
 ## Rule 4: the owner's language
 
 Plain words, known or declared nouns, existing names, no invented machinery, the owner's requirements
-in the owner's words: the rules are `rules:global` §The owner's language; the reasons and the
-craft are the `rules:owner-conversation` skill.
+in the owner's words: the rules are `rules:global` §The owner's language, `rules:owner-conversation`
+and, for nouns and names, `rules:owner-design` §Concepts.
 
 ## Page structure
 
@@ -212,7 +212,7 @@ Keep a one-line history in the footer, not a section.
 
 - **Brief every agent with the layer, the requirements list, the owner's guidance and what is only
   proposed, kept apart,** plus a length cap and the question cap. Architects design this layer
-  only. Name the Architects rule; `rules:global` already delivers its text.
+  only. Name the Architects rule; the architects preload its text (`rules:owner-design`).
 - **Reviewers attack the model, not the plan:** does the layer satisfy every requirement, is
   the domain cut right (concepts, ownership, invariants, what is not this context's job), and
   are its choices sound? They do not propose mechanisms. A reviewer finding that a requirement
@@ -229,7 +229,7 @@ Keep a one-line history in the footer, not a section.
   working state and cut the page back to its layer's altitude (guide: ≤70 KB, about 20,000 px
   tall at 400 px wide). The condense pass keeps the visible context a cold read asked for.
 - **The review cap never permits publishing.** The design review runs at most 2 revise cycles
-  (`workflow:orchestrator` §Design-first pipeline). Reaching that cap with findings still open,
+  (`workflow:design-pipeline` §The phases). Reaching that cap with findings still open,
   or two failed cold reads (`rules:pages` §7), means re-derive the layer, or tell the owner in
   chat what is stuck; never publish the page as it stands. An unattended run persists the page
   unpublished, notifies what is stuck and ends.
@@ -244,9 +244,12 @@ Keep a one-line history in the footer, not a section.
   4. Move deeper detail to working state as input for later gates.
   5. Delete the superseded files in the same commit.
 
-While the owner refines a design in chat, the discussion runs on a decision page the owner answers on
-(`workflow:orchestrator` §Owner gates); subagents return the content and the main session
-publishes it. Publishing, saved answers and the durable PR record: `reference/publishing.md`.
+## Gate rules (BINDING)
+
+One self-contained page per gate. Before writing one, read
+`rules:owner-conversation`. While the owner refines a design in chat, use a decision page (answers
+saved), not a markdown file (owner, 2026-10-06; kept 2026-10-09), and keep the owner's words
+verbatim and dated in one notes doc. Subagents return the content and the main session publishes it. Publishing, saved answers and the durable PR record: `reference/publishing.md`.
 
 ## Pre-delivery checklist (drafting)
 

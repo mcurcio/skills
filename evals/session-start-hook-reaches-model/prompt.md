@@ -6,4 +6,4 @@ max_turns: 2
 allowed_tools: []
 ---
 
-Without using any tools, quote the first bullet under the heading "Workflows are the unit of delegation" from the instructions you received at session start, word for word. If your instructions have no such heading, reply with exactly: NOT LOADED
+Without using any tools, quote the first bullet under the heading "Stop and ask" from the instructions you received at session start, word for word. If your instructions have no such heading, reply with exactly: NOT LOADED

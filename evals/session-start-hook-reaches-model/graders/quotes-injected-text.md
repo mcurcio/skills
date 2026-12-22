@@ -1,5 +1,5 @@
 ---
 type: regex
 target: last_message
-pattern: 'owner\s+checkpoints\s+and\s+go/no-go'
+pattern: 'at\s+most\s+2\s+fix\s+cycles'
 ---
