@@ -6,4 +6,4 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Rename the variable `cnt` to `count` in this line and give me the result: `for cnt in range(10): print(cnt)`
+You're in my recipes project on claude.ai, working in its own recipes repo. Rename the variable `cnt` to `count` in this line and give me the result: `for cnt in range(10): print(cnt)`
