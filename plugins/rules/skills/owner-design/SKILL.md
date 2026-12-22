@@ -43,7 +43,7 @@ existing feature."
   entry is the catalog's mapping, proposed until the owner confirms it. Where a source and the
   owner's rule differ, the rule wins.
 - **An entry with no Where it stops has no stated limit** beyond its rule's own text in
-  `rules:global`. A case the rule seems not to fit is a question for the owner, never a licence.
+  `rules:global` or its Rule line. A case the rule seems not to fit is a question for the owner, never a licence.
 - **Applies at** is one range of the design ladder, whose layers in order are domain, system,
   service, module, interfaces, implementation (`workflow:design-doc` Rule 1): from the first
   layer where the Challenger's test can run to the last.
@@ -263,6 +263,7 @@ existing feature."
 - **Applies at:** domain to implementation
 
 ### Every persisted record carries audit fields
+- **Rule:** `rules:persistence` §Every persisted record carries audit fields. Owner, 2026-10-24.
 - **Why:** Who made or changed a record cannot be rebuilt reliably afterwards from permissions,
   history or logs; it is cheap only when written with the record.
 - **Prior art:** Framework auditing, for example @CreatedBy, @CreatedDate, @LastModifiedBy and
@@ -276,6 +277,7 @@ existing feature."
 - **Applies at:** system to implementation
 
 ### Persistence lives behind repositories
+- **Rule:** `rules:persistence` §Persistence lives behind repositories. Owner, 2026-10-24.
 - **Why:** Database work scattered through the domain cannot be changed in one place, and a
   cross-cutting concern written per query is forgotten in one of them.
 - **Prior art:** Repository, Data Mapper, Unit of Work (Fowler, PoEAA); Layered Architecture (Evans,

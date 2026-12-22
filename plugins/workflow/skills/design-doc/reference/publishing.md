@@ -4,7 +4,7 @@ The gate page is the gate's decision page, or its review page when it asks only 
 (`../SKILL.md`). For whoever publishes it, usually the main session (subagents lack the Artifact
 tool). The drafting rules are in `../SKILL.md`; the page kinds and the cold read are in
 `rules:pages` §0 and §7; the gate rules (discussion on a decision page while the owner refines
-in chat, PR gating, where owner-facing files may live) are in `workflow:orchestrator` §Owner
+in chat, where owner-facing files may live) are in `workflow:orchestrator` §Owner
 gates. This file is the mechanics.
 
 ## Format

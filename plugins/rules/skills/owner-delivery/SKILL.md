@@ -6,7 +6,8 @@ description: Why the owner wants work tested, landed and shipped the way the own
 # How the owner wants work shipped
 
 The rules are in `rules:global` §Delivery and §Always, your agent body, and for the main
-session the `workflow:orchestrator` policy §Verification and PRs. This file gives the reasons and the
+session the `workflow:orchestrator` policy §Verification and PRs and the delivery rules in
+`workflow:implementation-workflow`. This file gives the reasons and the
 craft; where it seems to differ from a rule, the rule wins.
 
 ## Evidence, not status
