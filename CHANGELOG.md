@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/mcurcio/skills/compare/v1.10.0...v1.11.0) (2026-12-22)
+
+### Features
+
+* **rules,workflow:** keep only always-needed rules in the startup texts ([9e8fd46](https://github.com/mcurcio/skills/commit/9e8fd46503bd8f52c0b7f295e79a07173c4918af))
+
 ## [1.10.0](https://github.com/mcurcio/skills/compare/v1.9.0...v1.10.0) (2026-12-22)
 
 ### Features
