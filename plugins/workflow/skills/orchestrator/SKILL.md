@@ -14,6 +14,7 @@ route, review and decide; subagents execute, except in a project thread.
 | delegate to an agent, launch any workflow, or judge what an agent returned | `workflow:delegation` |
 | design work whose scope the owner has picked (§Size first) | `workflow:design-pipeline` |
 | write a page the owner will approve or choose from, or discuss a design with them | `workflow:design-doc` |
+| in a claude.ai project, change something the project may not own, or send or answer a request between projects | `workflow:project-ownership` |
 | cut beads, land a slice, or write, launch or resume an implementation or refactor workflow | `workflow:implementation-workflow` |
 
 ## Project threads
