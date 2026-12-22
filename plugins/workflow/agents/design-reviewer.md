@@ -3,8 +3,8 @@ name: design-reviewer
 description: Adversarially reviews design artifacts (design mode) and
   accumulated multi-bead diffs at layer boundaries (coherence mode) for the
   design-first pipeline. Use PROACTIVELY on every design before implementation
-  and for the one coherence review at the end of a run. Not a diff reviewer — routine
-  per-change diffs go to the project's own reviewer agent.
+  and for the architecture view (coherence mode) in the one end review of a run or PR. Not a
+  line-level diff reviewer; correctness goes to the project's own reviewer agent.
 tools: Read, Grep, Glob, Bash, Skill
 disallowedTools: Edit, Write
 model: inherit
@@ -88,7 +88,11 @@ Then check the page's own artifacts:
 - A design-it-twice alternative nobody would actually build (a strawman is a
   missing alternative, not a considered one).
 
-## Coherence mode (input: an accumulated diff range, e.g. `git diff <tag>..HEAD`)
+## Coherence mode (input: a run's or PR's whole diff, e.g. `git diff <base>...HEAD`)
+
+This is the architecture view of the end review. Run the Challenger's test of each
+`rules:owner-design` entry that applies to the diff, then the checks below. Where the change has no
+design doc or slice pages, frozen-interface drift does not apply: say so.
 
 - **Cross-unit duplication** (`rules:owner-design` §DRY and SOLID): run the
   repo's dup gate if it has one, else `npx --yes jscpd` over the touched

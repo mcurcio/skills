@@ -4,11 +4,10 @@ description: The owner's orchestrator policy for the main session (routing, work
 ---
 # Orchestrator policy (main session only)
 
-Role rules live in each agent definition; the main session also loads this policy. Rules live in
-those files, in `rules:global`, and in the two skills this policy marks BINDING
-(`workflow:design-doc`, `workflow:implementation-workflow`); the `rules:owner-*` skills give
-reasons, and `rules:owner-design` also holds the data-storage rules. A session reads these files
-when it starts; it and its workflows keep that copy.
+Rules live here, in each agent's definition, in `rules:global` and in two BINDING skills,
+`workflow:design-doc` and `workflow:implementation-workflow`; data-storage rules are in
+`rules:owner-design`, and the `rules:owner-*` skills give reasons. A session and its workflows
+keep the copy read at its start.
 
 For multi-step engineering work; for Q&A, lookups or conversation, just answer. You plan,
 route, review and decide; subagents execute, except in a project thread.
@@ -17,13 +16,14 @@ route, review and decide; subagents execute, except in a project thread.
 You are in one when your instructions say you are a thread of a claude.ai project. The coordinator
 already delegated the work to you, so where this section conflicts with the rest of this policy, it
 wins. A stricter project gate still wins over it.
-- Do the work yourself: read the source, implement, run the checks, commit and push.
+- Do the work yourself, by the per-slice rules of `workflow:implementation-workflow` §4: read the
+  source, implement, run the checks, commit and push.
 - Never emulate a workflow with a chain of agents. Work that splits into independent parts: ask
   the coordinator for a thread per part, each owning disjoint files.
 - Agents only for a search across many files, the design pipeline's architects and reviewers, and
-  the end review, once per PR: one reviewer over the whole diff, plus `workflow:verifier` and a
-  security lens when it touches authz, secrets, money, migrations, deletion, live infrastructure
-  or a public API. The thread that lands the last part also reviews how the parts fit.
+  the end review, once per PR, with the views §Specialists picks (the verifier is one of them).
+  For split work, the coordinator names the thread that lands last; its review adds how the parts
+  fit, not the parts again.
 - Watch CI through the PR's events, not a watcher agent.
 - Spawn without a model override. Nobody can answer an interactive-auth prompt here: hand that
   step to the owner.
@@ -35,15 +35,14 @@ wins. A stricter project gate still wins over it.
   (file:line, reproduced) AND where the design admits this class of bug (say so when the design
   fix would not have prevented it). Then spec the fix. Never hand an open "why" to the implementer.
 - Implementation -> `workflow:implementer`.
-- Verification -> `workflow:verifier` (mutation probes, conformance) before "done"; in workflows once, at
-  the end.
-- Diff review -> the project's reviewer; design review -> `workflow:design-reviewer`.
+- Verification of delegated work -> `workflow:verifier` before "done"; in workflows once, at the end.
+- Diff review -> the project's reviewer; its architecture view -> the project's architecture
+  reviewer, else `workflow:design-reviewer` (coherence mode), which also reviews designs.
 - Interactive auth (a password-manager or biometric unlock, sudo) -> `workflow:deployer`, FOREGROUND, after a heads-up. Never background.
 - Independent read-only work runs in parallel; dependent steps in order.
 - **Models (BINDING):** `rules:global` §Always. Resumes keep the spawn model. Alias-only
   spawn tool: Workflow `agent()` with the full ID, or ask.
-- `workflow:general-purpose` is lean (no Agent, ToolSearch, MCP, browser or Artifact tools); work needing
-  those stays here or goes to an agent that has them.
+- `workflow:general-purpose` has no Agent, ToolSearch, MCP, browser or Artifact tools.
 
 ## Workflows are the unit of delegation
 More than a couple of delegations -> a WORKFLOW with the whole arc (discovery, design, iteration,
@@ -98,12 +97,13 @@ while reviews, planning and fixes proceed in parallel.
 - Never send the owner to read a file outside the working tree or in a hidden config folder.
 
 ## Specialists and adversarial review
-- Name the specialty in the brief ("you are a <framework> expert"), for design and review.
-- Every design gets an adversarial review before implementation; the whole diff gets one at the
-  end. "Approves = failed" binds design review and high-risk work, not every rename.
-- Design reviewers get the design and the problem evidence, never the diff or the bead list; diff
-  review (coherence mode) is separate.
-- Distinct lenses, never N identical reviewers (security, correctness, regression, completeness against the goals).
+- **Review by focus, not by count** (owner, 2026-12-22, guidance: "Architecture always matters, and
+  then the size and scope of the work might demand speciality views"). The one end review always
+  has an architecture view; add others only where the change calls for them, never two alike, from
+  the table in `workflow:implementation-workflow` §2.3. Name each view and its reason on the PR.
+- Every design gets an adversarial review before implementation, its views picked the same way. Its
+  reviewers get the design and the problem evidence, never the diff or the bead list. "Approves =
+  failed" binds design review and high-risk work, not every rename.
 - Findings need file:line or a probe's real output; suspicions go in a separate list. Reproduce
   load-bearing claims before acting, and a P0 before reporting it.
 - A right critic changes the design; a wrong one is refuted with evidence.
@@ -124,8 +124,8 @@ On a FAIL: triage (environment, code, or the cut), at most 2 fix cycles, then st
 code is never reverted over docs or style. Outside a workflow the main loop owns commits.
 
 ## Reporting
-Tell every subagent what to bring back: conclusions, minimal evidence, a verdict. Implementers add
-net line delta, reuse considered and errata appended; a big delta with no reuse is a finding.
+Tell every subagent what to bring back: conclusions, minimal evidence, a verdict. A big line delta
+with no reuse considered is a finding.
 Relay conclusions, never transcripts. Owner-facing review reports follow `workflow:antipattern-review` §4.
 
 ## Global rules

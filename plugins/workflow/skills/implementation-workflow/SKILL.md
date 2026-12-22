@@ -31,17 +31,16 @@ design review and the tracer-first ordering worked and are kept.
   agent run once, never per slice, lane or milestone; a fix round is checked narrowly (§4).
 
 CI as the full gate is `rules:global` §Delivery, and models are `rules:global` §Always. In a
-claude.ai project thread, the thread is the slice's agent, a lane is another thread, and
-`workflow:orchestrator` §Project threads says who runs the end review. From the owner's answer that
-set one review at the end: no pre-code review of the
-slice cut, and no preflight that re-runs a baseline a setup step already ran.
+claude.ai project thread, the thread is the slice's agent, a lane is another thread with its
+own PR and end review, and `workflow:orchestrator` §Project threads says who reviews how they fit.
+From the owner's answer that set one review at the end: no pre-code review of the slice cut, and no preflight that re-runs a baseline a setup step already ran.
 
 ## 1. What stays from the design phase (unchanged, binding)
 
 - ONE decision page per owner gate, written per the `workflow:design-doc` skill, reviewed
   by the owner on a PR. Merge is acceptance.
-- Adversarial, multi-lens review of the **design** (security, correctness,
-  regression, completeness against the goals, plus a domain expert) before any code. Reviewers attack the
+- Adversarial review of the **design** before any code: an architecture view always, others by the
+  design's size and scope (§2.3). Reviewers attack the
   design's premises with the problem evidence and may read the code to test claims; they are
   not handed the bead list. This is where P0s are cheap.
 - The **tracer bullet** defined in the design: the thinnest end-to-end path through
@@ -64,9 +63,18 @@ There is no whole-feature interface freeze and no 45-node DAG. Instead:
    text. Shared primitives that two *future* slices will both need are frozen when the
    first of those slices is cut, not up front. Each milestone starts with a code architect
    writing its slices' pages and committing the interfaces as compiling code (no bodies).
-3. **Review by risk, once at the end.** No adversarial review of the cut or the pages before
-   code; the code architect self-checks them. A change touching authz, secrets, money,
-   migrations, deletion or a public API gets a security lens in the end review (§4).
+3. **Review by focus, once at the end** (`workflow:orchestrator` §Specialists). No adversarial
+   review of the cut or the pages before code; the code architect self-checks them. The end review
+   (§4) takes the first row always, and each other row only when the change calls for it:
+
+   | View | When |
+   |---|---|
+   | Architecture, including the change's goals | always, scaled to the change |
+   | Security | authz, secrets, money, migrations, deletion, live infrastructure or a public API |
+   | Verification (`workflow:verifier`) | delegated work, or behaviour that tests must prove |
+   | Correctness | intricate logic: concurrency, parsing, arithmetic, state machines |
+   | Regression | shared code with callers outside the change |
+   | Domain expert ("you are a <framework> expert") | a framework or domain the change leans on |
 
 ## 3. Bead-cutting rules (a bead is one slice, or one compile unit of a slice)
 
@@ -165,7 +173,7 @@ main loop writes beads; while a workflow runs it does not hand-run them.
 |---|---|---|
 | CI watch | a watcher agent | blocks on the PR's checks (the full gate, incl. e2e); reports pass/fail with the failing excerpt |
 | Verify | verifier | mutation probe per acceptance criterion (restored and rebuilt per the verifier body); conformance to each slice's frozen page; both branches of new conditionals driven; no full local verify |
-| Review | lenses in parallel | security lens when §2.3 applies, plus the risk-relevant others; findings need file:line or a probe; non-code findings cannot fail a slice |
+| Review | lenses in parallel | the views §2.3 picks; the architecture view is the coherence review (§3.7); findings need file:line or a probe; non-code findings cannot fail a slice |
 | Fix | ONE agent | applies the surviving findings, re-runs its changed-package checks, pushes; CI watched again. The round is checked narrowly: each finding's test and its mutation, never a full re-verify or a fresh review |
 
 A full local verify runs only when `rules:global` §Delivery allows it; then in the

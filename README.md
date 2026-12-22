@@ -146,7 +146,7 @@ These skills are good and are not republished here. Install them from their auth
 and this plugin's others include a spec-to-implementation chain that conflicts with `workflow`.
 
 Superpowers and ponytail are not recommended alongside these plugins, because they conflict with
-the rules here. Superpowers reviews after each task, where `workflow:orchestrator` has one review
+the rules here. Superpowers reviews after each task, where `workflow:implementation-workflow` has one review
 at the end. Ponytail flags an interface with one implementation as unnecessary, where
 `rules:owner-design` says the number of implementations is not the test.
 
