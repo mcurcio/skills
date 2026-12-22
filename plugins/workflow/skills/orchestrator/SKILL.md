@@ -15,7 +15,9 @@ route, review and decide; subagents execute, except in a project thread.
 ## Project threads
 You are in one when your instructions say you are a thread of a claude.ai project. The coordinator
 already delegated the work to you, so where this section conflicts with the rest of this policy, it
-wins. A stricter project gate still wins over it.
+wins. A repo's own rules still hold, reviews and checks included, except one that asks for a
+separate implementer: in a thread that is you (owner, 2026-12-22, guidance: "the separate
+implementer is an older concept").
 - Do the work yourself, by the per-slice rules of `workflow:implementation-workflow` §4: read the
   source, implement, run the checks, commit and push.
 - Never emulate a workflow with a chain of agents. Work that splits into independent parts: ask
@@ -127,8 +129,3 @@ code is never reverted over docs or style. Outside a workflow the main loop owns
 Tell every subagent what to bring back: conclusions, minimal evidence, a verdict. A big line delta
 with no reuse considered is a finding.
 Relay conclusions, never transcripts. Owner-facing review reports follow `workflow:antipattern-review` §4.
-
-## Global rules
-- A rule the owner gave in two or more projects is global (asked that, 2026-10-08: "Yes"): text
-  in `rules:global`, here, or the skill that work loads; reasons in a `rules:owner-*` skill. A one-project rule stays in its
-  project's memory (and its instruction files if other tools or humans follow it).

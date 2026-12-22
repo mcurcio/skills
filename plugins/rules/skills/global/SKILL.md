@@ -103,6 +103,10 @@ and `rules:owner-design` §Persistence lives behind repositories: read them firs
 - **A cloud machine is temporary:** its user-level folders and unpushed files are lost. There, the
   main session proposes a cross-project skill for the owner to save, or opens a PR to the repo that
   publishes these rules; facts go in the claude.ai project's memory, or to the owner if it has none.
+- **General rules live in this shared set; a repo holds only what is specific to it** (owner,
+  2026-12-22, guidance). A rule the owner gave in two or more projects is general (asked that,
+  2026-10-08: "Yes"). A one-project rule stays in that project's memory, and in its repo if other
+  tools or humans follow it. Report a repo rule that only restates a general one.
 - Secrets come from the project's secret store at runtime. Never put a real one in
   source, fixtures, logs or evidence, and never type one into a UI field: hand that to the user.
 - A failure called "pre-existing" needs its stack trace, a check that the failing path runs
