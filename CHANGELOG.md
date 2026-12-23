@@ -1,3 +1,13 @@
+## [1.12.0](https://github.com/mcurcio/skills/compare/v1.11.0...v1.12.0) (2026-12-23)
+
+### Features
+
+* **workflow:** add project-ownership, how claude.ai projects hand work to each other ([1b8e1b3](https://github.com/mcurcio/skills/commit/1b8e1b33409987405a43b9d31264745a630d0d3d))
+
+### Bug Fixes
+
+* **workflow:** say who replies to a request, and when it is finished ([efe726a](https://github.com/mcurcio/skills/commit/efe726acc9a5aaa86e5ddae5068452b4ce838bf2))
+
 ## [1.11.0](https://github.com/mcurcio/skills/compare/v1.10.0...v1.11.0) (2026-12-22)
 
 ### Features
