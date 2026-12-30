@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/mcurcio/skills/compare/v1.12.0...v1.13.0) (2026-12-30)
+
+### Features
+
+* **workflow:** make project coordinators report outcomes and next steps ([e7f74fc](https://github.com/mcurcio/skills/commit/e7f74fc6a868f20d3f9c414a0e69cdbb25979a03))
+
 ## [1.12.0](https://github.com/mcurcio/skills/compare/v1.11.0...v1.12.0) (2026-12-23)
 
 ### Features
