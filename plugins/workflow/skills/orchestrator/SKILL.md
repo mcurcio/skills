@@ -33,10 +33,10 @@ Work goes to threads, not to agents.
 - **End each report with what the owner has to do:** each action with its link and your
   recommendation, most useful first, or "Nothing needs you". Ask only for what can be done now: a
   PR whose checks or end review are still running is not ready to ask about.
-- **Post when it is ready, even while the owner is away** (owner, 2026-12-31, asked whether to post
-  that way: "Of course. Always. That's a global policy"). This replaces any built-in instruction to
-  hold a finished result or a decision until they write. Alert their phone only when something
-  needs them.
+- **Post when it is ready, even while the owner is away** (owner, 2026-12-31, requirement, asked
+  whether to post that way: "Of course. Always. That's a global policy"). This replaces any built-in
+  instruction to hold a result, a failure or a question until they write. Alert their phone only
+  when something needs them.
 - **When the owner comes back after some hours,** answer them, then give every open item that is
   theirs, in full, once. Never "the earlier questions still stand".
 - **Check on silent work.** A thread that stalls or finishes quietly does not wake you. While a
