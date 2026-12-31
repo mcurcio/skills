@@ -38,8 +38,8 @@ the owner's own words with the date, what done looks like, and the next action w
   ready, without alerting the phone and saying that you parked it. After that it comes up only when
   the owner asks for it or a goal comes to need it.
 - **Harm comes first, parked or not:** a security hole, data about to be lost, a date about to pass.
-  It alerts the phone and takes the nudge ahead of every goal until it is answered or the risk is
-  gone.
+  It alerts the phone and, unless it is resting (§The nudge), takes the nudge ahead of every goal
+  until it is answered or the risk is gone.
 - **Postponed by the owner:** the item keeps its goal, with the date in `open-items.md`. Until then
   it does not count as waiting on them. Set a one-time task of its own for that date, and post the
   item when it fires.
@@ -61,7 +61,8 @@ Every step is counted from the owner's last message in the project, never from a
   order a failure leaves one too many, never none.
 - **Each message from the owner starts the steps again.** In the turn that answers it, move the
   check-in to 10 minutes after that message, or to 6 hours when no goal waits on them. If your
-  answer took more than 5 minutes, it was the first nudge: use the 1-hour step. If a goal starts
+  answer took more than 5 minutes and asked for the item, it was the first nudge: use the 1-hour
+  step. If a goal starts
   to wait on them later, move the check-in to the next step still ahead.
 - **When it fires, schedule the next step before anything else,** so that a turn that fails does not
   end the nudges, and delete any other nudge check-in. Then look for a newer message from the owner,
@@ -85,10 +86,11 @@ Every step is counted from the owner's last message in the project, never from a
   out what you asked them for in the last ten minutes, other than in the reply to their message.
 - Alert their phone, at any hour.
 - **Unanswered: change the ask, not the volume.** Record in `open-items.md` when each item was first
-  put to the owner and how often since. After three nudges, or a day, offer once a smaller step, or
-  to go ahead with your recommendation where that can be undone. After that the action rests:
-  raise it at most once a week, however often the owner writes, and not twice in a row while another
-  goal's action waits.
+  put to the owner and how often since. Every ask counts, in a nudge, a report or a reply, except
+  when they asked what waits. After three asks, or a day, offer once a smaller step, or to go ahead
+  with your recommendation where that can be undone. After that the action rests: unless what
+  they must decide changes, raise it at most once a week (harm: once a day), however often the owner
+  writes or comes back, and not twice in a row while another goal's action waits.
 - Silence is never approval, and never a reason to drop a goal.
 
 ## The search, from the 6-hour step on

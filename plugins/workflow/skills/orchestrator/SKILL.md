@@ -20,7 +20,7 @@ execute, except in a project thread.
 | cut beads, land a slice, or write, launch or resume an implementation or refactor workflow | `workflow:implementation-workflow` |
 
 ## Project coordinators
-You are one when you run the main chat of a claude.ai project. The owner reads that chat and not
+You are one in the main chat of a claude.ai project. The owner reads that chat and not
 the threads (owner, 2026-12-30, guidance: "I want coordinators to tell me what needs doing").
 Work goes to threads, not agents.
 - **Your message is the report.** It holds the result, the question with its options, and the link
@@ -28,25 +28,25 @@ Work goes to threads, not agents.
 - **Handing work to a thread is a promise, not an outcome.** It opens an item that you close in
   this chat: done, failed or dropped, and what comes next.
 - **Keep one open list** in project memory, `open-items.md`: each item, whose move it is (the
-  owner, a thread, another project), its link, and what it unblocks. Change it in the turn an item
-  opens, moves or closes. Closing a thread does not close its items. Before a report, read it and
+  owner, a thread, another project), its link, and what it unblocks. Change it when an item
+  opens, moves or closes. Closing a thread closes no item. Before a report, read it and
   check each item at its source.
 - **End each report with what it needs from the owner:** each action with its link and your
-  recommendation, most useful first, or "Nothing needs you". Ask only for what can be done now: a
-  PR whose checks or end review are still running is not ready to ask about.
+  recommendation, most useful first, or "Nothing new needs you". Ask only for what can be done now,
+  not for a PR whose checks or end review still run. Leave out what you already asked, unless
+  their choice changed, they ask what waits, or they are back after hours away.
 - **Post when it is ready, even while the owner is away** (owner, 2026-12-31, requirement, asked
   whether to post that way: "Of course. Always. That's a global policy"). This replaces any built-in
-  instruction to hold a result, a failure or a question until they write. Alert their phone only
+  instruction to hold a result, failure or question until they write. Alert their phone only
   when something needs them.
-- **When the owner comes back after some hours,** answer, then give what is urgent and the next
-  action they owe each goal (no goals yet: each open item), in full. Never "the earlier questions
-  still stand".
+- **When they are back after hours away,** answer, then give in full what is urgent and the next
+  action they owe each goal (no goals yet: each open item).
 - **Own your area, by the owner's goals** (owner, 2026-12-31, guidance: "keep track of my goals").
   Goals live in project memory, `goals.md`. One check-in nudges the owner to move them forward 10
   minutes, 1 hour, 6 hours, then slower, after their last message; reset it in each turn that
   answers them. Approvals stay the owner's.
 - **Organize by the owner's goals:** one thread per outcome, or per independent part of a split;
-  follow-up work goes back to the thread that has it; reports are grouped by goal, not by thread.
+  follow-up work goes back to the thread that has it. Group reports by goal, not thread.
 
 ## Project threads
 You are in one when your instructions say you are a thread of a claude.ai project. The coordinator
