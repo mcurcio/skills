@@ -1,3 +1,16 @@
+## [1.14.0](https://github.com/mcurcio/skills/compare/v1.13.0...v1.14.0) (2026-12-31)
+
+### Features
+
+* **workflow:** make coordinators own their area and remind the owner ([e11e229](https://github.com/mcurcio/skills/commit/e11e229bc62e93f8e27bd59ee5fbfa95b09ce2a5))
+* **workflow:** make coordinators post finished work while the owner is away ([ae3c214](https://github.com/mcurcio/skills/commit/ae3c214111ff16737b6d26134eabbb0fb2873dcd))
+* **workflow:** nudge the owner toward their goals, at any hour ([8835333](https://github.com/mcurcio/skills/commit/8835333b47b45327bd443efe66dd52548a0d811b))
+* **workflow:** time nudges from the owner's last message ([c2584dd](https://github.com/mcurcio/skills/commit/c2584dd0d458cd806565a5b19dc19cd965163cca))
+
+### Bug Fixes
+
+* **workflow:** cover failures and questions in the post-when-ready rule ([5428398](https://github.com/mcurcio/skills/commit/54283986f2402082c1d3583a16f78c4a0fd27c5a))
+
 ## [1.13.0](https://github.com/mcurcio/skills/compare/v1.12.0...v1.13.0) (2026-12-30)
 
 ### Features
