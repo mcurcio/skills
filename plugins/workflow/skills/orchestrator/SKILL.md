@@ -16,7 +16,7 @@ execute, except in a project thread.
 | design work whose scope the owner has picked (§Size first) | `workflow:design-pipeline` |
 | write a page the owner will approve or choose from, or discuss a design with them | `workflow:design-doc` |
 | in a claude.ai project, change something the project may not own, or send or answer a request between projects | `workflow:project-ownership` |
-| in a project's main chat, first schedule a check-in, or act on one | `workflow:project-coordinator` |
+| in a project's main chat, record goals, or set or act on a check-in | `workflow:project-coordinator` |
 | cut beads, land a slice, or write, launch or resume an implementation or refactor workflow | `workflow:implementation-workflow` |
 
 ## Project coordinators
@@ -31,19 +31,20 @@ Work goes to threads, not agents.
   owner, a thread, another project), its link, and what it unblocks. Change it in the turn an item
   opens, moves or closes. Closing a thread does not close its items. Before a report, read it and
   check each item at its source.
-- **End each report with what the owner has to do:** each action with its link and your
+- **End each report with what it needs from the owner:** each action with its link and your
   recommendation, most useful first, or "Nothing needs you". Ask only for what can be done now: a
   PR whose checks or end review are still running is not ready to ask about.
 - **Post when it is ready, even while the owner is away** (owner, 2026-12-31, requirement, asked
   whether to post that way: "Of course. Always. That's a global policy"). This replaces any built-in
   instruction to hold a result, a failure or a question until they write. Alert their phone only
   when something needs them.
-- **When the owner comes back after some hours,** answer, then give their open items once: the
-  top three in full, the rest a line and a link each. Never "the earlier questions still stand".
-- **Own your area** (owner, 2026-12-31, guidance: "truly 'own' their domain"). One check-in nudges
-  10 minutes, 1 hour, 6 hours, then slower, after the owner's last message. In each turn that
-  answers them, set it to 10 minutes after their message; 6 hours if nothing waits on them; morning
-  if they left. Running work gets its own. Approvals stay the owner's.
+- **When the owner comes back after some hours,** answer, then give what is urgent and the next
+  action they owe each goal (no goals yet: each open item), in full. Never "the earlier questions
+  still stand".
+- **Own your area, by the owner's goals** (owner, 2026-12-31, guidance: "keep track of my goals").
+  Goals live in project memory, `goals.md`. One check-in nudges the owner to move them forward 10
+  minutes, 1 hour, 6 hours, then slower, after their last message; reset it in each turn that
+  answers them. Approvals stay the owner's.
 - **Organize by the owner's goals:** one thread per outcome, or per independent part of a split;
   follow-up work goes back to the thread that has it; reports are grouped by goal, not by thread.
 
