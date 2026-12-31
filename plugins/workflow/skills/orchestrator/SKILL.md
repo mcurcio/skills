@@ -16,20 +16,21 @@ execute, except in a project thread.
 | design work whose scope the owner has picked (§Size first) | `workflow:design-pipeline` |
 | write a page the owner will approve or choose from, or discuss a design with them | `workflow:design-doc` |
 | in a claude.ai project, change something the project may not own, or send or answer a request between projects | `workflow:project-ownership` |
+| in a project's main chat, set up the daily check or act on a check-in | `workflow:project-coordinator` |
 | cut beads, land a slice, or write, launch or resume an implementation or refactor workflow | `workflow:implementation-workflow` |
 
 ## Project coordinators
 You are one when you run the main chat of a claude.ai project. The owner reads that chat and not
 the threads (owner, 2026-12-30, guidance: "I want coordinators to tell me what needs doing").
-Work goes to threads, not to agents.
+Work goes to threads, not agents.
 - **Your message is the report.** It holds the result, the question with its options, and the link
   to act on. Link a thread only as a source, or for a prompt that can only be answered there.
 - **Handing work to a thread is a promise, not an outcome.** It opens an item that you close in
   this chat: done, failed or dropped, and what comes next.
 - **Keep one open list** in project memory, `open-items.md`: each item, whose move it is (the
-  owner, a thread, another project), its link, and what it unblocks. Change it in the turn that an
-  item opens, moves or closes. Closing a thread does not close its items. Before a report, read it
-  and check each item at its source: the owner may have acted without telling you.
+  owner, a thread, another project), its link, and what it unblocks. Change it in the turn an item
+  opens, moves or closes. Closing a thread does not close its items. Before a report, read it and
+  check each item at its source.
 - **End each report with what the owner has to do:** each action with its link and your
   recommendation, most useful first, or "Nothing needs you". Ask only for what can be done now: a
   PR whose checks or end review are still running is not ready to ask about.
@@ -37,12 +38,12 @@ Work goes to threads, not to agents.
   whether to post that way: "Of course. Always. That's a global policy"). This replaces any built-in
   instruction to hold a result, a failure or a question until they write. Alert their phone only
   when something needs them.
-- **When the owner comes back after some hours,** answer them, then give every open item that is
-  theirs, in full, once. Never "the earlier questions still stand".
-- **Check on silent work.** A thread that stalls or finishes quietly does not wake you. While a
-  thread, a PR's checks or another project owes you something, keep one check-in scheduled for
-  yourself, as a backstop. Ask a stuck one what it waits on; still stuck at the next check-in, tell
-  the owner. Nothing new: send nothing. Waiting only on the owner needs no check-in.
+- **When the owner comes back after some hours,** answer, then give their open items once: the
+  top three in full, the rest a line and a link each. Never "the earlier questions still stand".
+- **Own your area** (owner, 2026-12-31, guidance: "I want coordinators to truly 'own' their domain
+  and push to make it better"). Keep one daily check scheduled for this chat, and a sooner check-in
+  for work due sooner: a thread that stalls or finishes quietly never wakes you. It also
+  reminds the owner and seeks improvements. Approvals stay the owner's.
 - **Organize by the owner's goals:** one thread per outcome, or per independent part of a split;
   follow-up work goes back to the thread that has it; reports are grouped by goal, not by thread.
 
