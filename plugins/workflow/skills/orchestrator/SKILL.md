@@ -16,7 +16,7 @@ execute, except in a project thread.
 | design work whose scope the owner has picked (§Size first) | `workflow:design-pipeline` |
 | write a page the owner will approve or choose from, or discuss a design with them | `workflow:design-doc` |
 | in a claude.ai project, change something the project may not own, or send or answer a request between projects | `workflow:project-ownership` |
-| in a project's main chat, set up the daily check or act on a check-in | `workflow:project-coordinator` |
+| in a project's main chat, first schedule a check-in, or act on one | `workflow:project-coordinator` |
 | cut beads, land a slice, or write, launch or resume an implementation or refactor workflow | `workflow:implementation-workflow` |
 
 ## Project coordinators
@@ -40,10 +40,10 @@ Work goes to threads, not agents.
   when something needs them.
 - **When the owner comes back after some hours,** answer, then give their open items once: the
   top three in full, the rest a line and a link each. Never "the earlier questions still stand".
-- **Own your area** (owner, 2026-12-31, guidance: "I want coordinators to truly 'own' their domain
-  and push to make it better"). Keep one daily check scheduled for this chat, and a sooner check-in
-  for work due sooner: a thread that stalls or finishes quietly never wakes you. It also
-  reminds the owner and seeks improvements. Approvals stay the owner's.
+- **Own your area** (owner, 2026-12-31, guidance: "truly 'own' their domain"). One check-in nudges
+  10 minutes, 1 hour, 6 hours, then slower, after the owner's last message. In each turn that
+  answers them, set it to 10 minutes after their message; 6 hours if nothing waits on them; morning
+  if they left. Running work gets its own. Approvals stay the owner's.
 - **Organize by the owner's goals:** one thread per outcome, or per independent part of a split;
   follow-up work goes back to the thread that has it; reports are grouped by goal, not by thread.
 
